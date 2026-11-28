@@ -1,0 +1,22 @@
+{
+  "palettes": [
+    "soot-pale-lime",
+    "mint-pink-accounts"
+  ],
+  "types": [
+    "outfit",
+    "outfit"
+  ],
+  "dealt": [
+    "outfit",
+    "instrument",
+    "chivo"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-11-28T19:30:24.530Z",
+      "seed": "8e6571c4"
+    }
+  ]
+}

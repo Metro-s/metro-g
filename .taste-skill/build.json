@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "software",
+ "category": "wedding invitation software from a Malaysian ICT company",
+ "primary": "Make your invitation",
+ "rounds": 3,
+ "start": "2026-11-28T19:30:20.146Z",
+ "by": "gate.mjs --start"
+}
