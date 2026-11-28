@@ -68,9 +68,9 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style is:inline>
 :root {
-  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #a8a8a8;
   --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
-  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #4a4a4a;
   --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
   --font-display: "Outfit", system-ui, sans-serif;
   --font-text: "Outfit", system-ui, sans-serif;
@@ -81,16 +81,16 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
 }
 /* the light theme: the palette's own inverse, the lime darkened to a leaf green so it reads on white */
 :root[data-theme="light"] {
-  --p-bg: #ffffff; --p-surface: #f0f0ee; --p-ink: #0f0f0f; --p-muted: #5f5f5f;
+  --p-bg: #ffffff; --p-surface: #f0f0ee; --p-ink: #0f0f0f; --p-muted: #4a4a4a;
   --p-accent: #3e6a0c; --p-accent-ink: #ffffff; --p-action: #0f0f0f; --p-action-ink: #ffffff;
-  --p-inv-bg: #0f0f0f; --p-inv-surface: #1a1a1a; --p-inv-ink: #ffffff; --p-inv-muted: #8f8f8f;
+  --p-inv-bg: #0f0f0f; --p-inv-surface: #1a1a1a; --p-inv-ink: #ffffff; --p-inv-muted: #a8a8a8;
   --p-inv-accent: #dafa9c; --p-inv-accent-ink: #0f0f0f; --p-inv-action: #dafa9c; --p-inv-action-ink: #0f0f0f;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --p-bg: #ffffff; --p-surface: #f0f0ee; --p-ink: #0f0f0f; --p-muted: #5f5f5f;
+    --p-bg: #ffffff; --p-surface: #f0f0ee; --p-ink: #0f0f0f; --p-muted: #4a4a4a;
     --p-accent: #3e6a0c; --p-accent-ink: #ffffff; --p-action: #0f0f0f; --p-action-ink: #ffffff;
-    --p-inv-bg: #0f0f0f; --p-inv-surface: #1a1a1a; --p-inv-ink: #ffffff; --p-inv-muted: #8f8f8f;
+    --p-inv-bg: #0f0f0f; --p-inv-surface: #1a1a1a; --p-inv-ink: #ffffff; --p-inv-muted: #a8a8a8;
     --p-inv-accent: #dafa9c; --p-inv-accent-ink: #0f0f0f; --p-inv-action: #dafa9c; --p-inv-action-ink: #0f0f0f;
   }
 }
@@ -169,12 +169,12 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#anana"><span>{hero.pill}</span><span class="muted">{hero.pillMuted}</span></a>
+        <a class="pill" href="#anana"><span>{hero.pill}</span><span class="muted pill__more">{hero.pillMuted}</span></a>
         <h1 id="hero-h">{hero.h1}</h1>
         <p class="hero__lead">{hero.lead}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={ANANA_URL}>{site.mainAction}<Fragment set:html={arrow} /></a>
-          <a class="btn btn--secondary" href="#write">{hero.secondary}</a>
+          <a class="btn btn--secondary" href="#contact-form">{hero.secondary}</a>
         </div>
       </div>
       <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label={hero.windowLabel}>
@@ -246,17 +246,15 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
             <p class="inv-mock__names">Adam <span>&amp;</span> Hawa</p>
             <p class="inv-mock__date">{sample.dateShort}</p>
             <p class="inv-mock__msg">{sample.message}</p>
-            <hr>
-            <dl class="inv-mock__details">
+                        <dl class="inv-mock__details">
               <div><dt>Date</dt><dd>{sample.dateLong}</dd></div>
               <div><dt>Time</dt><dd>{sample.time}</dd></div>
               <div><dt>Venue</dt><dd>{sample.venue}, {sample.town}</dd></div>
             </dl>
-            <hr>
-            <div class="inv-mock__rsvp">
+                        <div class="inv-mock__rsvp">
               <p class="inv-mock__q">{appFrame.rsvpQuestion}</p>
               <p class="inv-mock__by">{sample.rsvpBy}</p>
-              <div class="inv-mock__choices"><span class="is-on">{appFrame.rsvpYes}</span><span>{appFrame.rsvpNo}</span></div>
+              <div class="inv-mock__choices"><span class="is-on"><i></i>{appFrame.rsvpYes}</span><span><i></i>{appFrame.rsvpNo}</span></div>
               <div class="inv-mock__field"><span>Your name</span><b>Siti Aminah</b></div>
               <div class="inv-mock__field"><span>Guests</span><b>3</b></div>
               <span class="inv-mock__send">{appFrame.rsvpSend}</span>
@@ -381,7 +379,8 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
       <div class="grid fill">
         {products.cards.map((p) => p.live ? (
           <a class="card card--row card--open card--link span-4" href={ANANA_URL}>
-            <h3>{p.title} <span class="chip chip--live">{products.liveChip}</span></h3>
+            <p class="chip chip--live">{p.chip}</p>
+            <h3>{p.title}</h3>
             <p>{p.text}</p>
             <div class="panel">
               <div class="stage stage--fade-b">
@@ -390,15 +389,15 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
                   <p class="mini-inv__names">Adam <span>&amp;</span> Hawa</p>
                   <p class="mini-inv__date">{sample.dateShort}</p>
                   <p class="mini-inv__venue">{sample.venue}</p>
-                  <span class="mini-inv__btn">{appFrame.rsvpSend}</span>
-                </div>
+                                  </div>
               </div>
             </div>
             <span class="link">{p.link}<Fragment set:html={arrow} /></span>
           </a>
         ) : (
           <article class="card card--row card--open span-4">
-            <h3>{p.title} <span class="chip">{products.lockedChip}</span></h3>
+            <p class="chip">{p.chip}</p>
+            <h3>{p.title}</h3>
             <p>{p.text}</p>
             <div class="panel">
               <div class="stage locked" aria-hidden="true">
@@ -412,10 +411,11 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
     </div>
   </section>
 
-  <section class="section" id="write" style="--h: 1" aria-labelledby="write-h">
+  <section class="section" id="contact-form" style="--h: 1" aria-labelledby="write-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
+          <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></span>
           <h2 id="write-h">{contact.h2}</h2>
           <p class="t-lead muted">{contact.text}</p>
           <p class="muted">{contact.work}</p>
@@ -454,8 +454,7 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>{site.name}</a>
+        <div class="span-6 stack-4">
           <p class="footer__lede">{closing.lede}</p>
         </div>
         {closing.columns.map((c) => (

@@ -22,7 +22,7 @@ export const nav = {
     { label: "anana", href: "#anana", menu: true },
     { label: "About", href: "#about" },
     { label: "Products", href: "#products" },
-    { label: "Contact", href: "#write" },
+    { label: "Contact", href: "#contact-form" },
   ],
   menu: {
     columns: [
@@ -106,19 +106,19 @@ export const features = {
   h2: "What goes into an anana invitation",
   cards: [
     {
-      title: "Pick one of six designs",
+      title: "Six designs for your invitation",
       text: "Minimalist, Floral, Luxury, Traditional, Modern or Botanical. Each one carries your names, date, venue and photos.",
     },
     {
-      title: "Write it in English, Malay or Indonesian",
+      title: "3 languages: English, Malay and Indonesian",
       text: "Every invitation has its own language for the words guests read, from the title down to the reply form.",
     },
     {
-      title: "Choose the days it stays online",
+      title: "Online for 1 to 90 days, by itself",
       text: "It opens on the date you pick and closes by itself after 1 to 90 days. Each day costs RM2.",
     },
     {
-      title: "Share it on WhatsApp or as a QR code",
+      title: "Share the invitation on WhatsApp or by QR code",
       text: "Send the link in a WhatsApp message, or print the QR code on paper cards for older relatives.",
     },
   ],
@@ -161,12 +161,10 @@ export const about = {
 export const products = {
   h2: "Products from Metro's",
   cards: [
-    { title: "anana", text: "Online wedding invitations with RSVPs, live now in three languages.", link: "Visit anana", live: true },
-    { title: "Coming soon", text: "Our second product is in development. It joins anana here once it is ready.", live: false },
-    { title: "Something new is brewing", text: "A third idea is in the works. We will name it when there is something to show.", live: false },
+    { title: "anana", chip: "Live", text: "Online wedding invitations with RSVPs, live now in three languages.", link: "Visit anana", live: true },
+    { title: "Metro's second app", chip: "Coming soon", text: "Our second product is in development. It joins anana here once it is ready.", live: false },
+    { title: "Metro's third app", chip: "Something new is brewing", text: "A third idea is in the works. We will name it when there is something to show.", live: false },
   ],
-  liveChip: "Live",
-  lockedChip: "In development",
 };
 
 export const contact = {
@@ -195,7 +193,7 @@ export const closing = {
   columns: [
     { title: "anana", links: [{ label: "Replies", href: "#anana" }, { label: "Designs", href: "#features" }] },
     { title: "Metro's", links: [{ label: "About", href: "#about" }, { label: "Products", href: "#products" }] },
-    { title: "Contact", links: [{ label: "Write to us", href: "#write" }, { label: "Contact", href: "#contact" }] },
+    { title: "Contact", links: [{ label: "Write to us", href: "#contact-form" }, { label: "Contact", href: "#contact" }] },
   ],
   copyright: "© 2026 Metro's",
 };

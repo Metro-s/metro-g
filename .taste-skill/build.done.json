@@ -3,8 +3,8 @@
  "url": null,
  "root": "dist",
  "kind": "software",
- "category": "wedding invitation software from a Malaysian ICT company",
- "primary": "Make your invitation",
+ "category": "apps from an ICT studio; first app anana, online wedding invitations",
+ "primary": "Try anana",
  "rounds": 3,
  "start": "2026-11-28T19:30:20.146Z",
  "by": "gate.mjs --start"
