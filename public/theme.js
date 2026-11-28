@@ -26,3 +26,14 @@
   media.addEventListener('change', function () { if (!saved()) apply(null); });
   apply(saved());
 })();
+
+// In the phone and tablet menu, tapping "Products" opens its list (as its arrow does) instead of jumping down the page.
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('.nav.is-open .nav__item > .nav__link');
+  if (!link) return;
+  var btn = link.parentElement.querySelector('.nav__expand');
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  btn.click();
+}, true);

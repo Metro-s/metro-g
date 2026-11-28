@@ -1,7 +1,7 @@
 /* Metro's page CSS: only what sits inside a visual and the kit lacks, the theme switch and the form box. */
 
 /* ---- theme switch (system / light / dark) in the nav */
-.theme-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
+.theme-switch { display: inline-flex; gap: 2px; }
 .theme-switch button { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
 .theme-switch button:hover { color: var(--ink); }
 .theme-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
@@ -149,12 +149,15 @@
 /* a tablet: the features' screens let their card rows grow down to the screen's foot, as on a desktop */
 @media (min-width: 640px) and (max-width: 1023px) {
   #features .group > .grid:last-child { flex: 1 1 auto; }
-  #products .grid.fill { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #products .grid.fill > .card { grid-column: auto; }
-  #products .panel { --p-h: calc(100svh - 540px); }
-  #contact-form textarea { min-height: max(96px, calc(100svh - 880px)); }
+  /* a tablet: the live product across the width, the ones on the way side by side under it */
+  #products .grid.fill > .card { grid-column: span 6; }
+  #products .grid.fill > .card--link { grid-column: 1 / -1; }
+  #products .panel { --p-h: 18svh; }
+  #products .card--link .panel { --p-h: 24svh; }
+  #features > .wrap > .grid:last-child { align-self: stretch; flex: 1 1 auto; }
+  #contact-form textarea { min-height: max(96px, calc(100svh - 820px)); }
   .footer .grid > .span-6 { grid-column: 1 / -1; }
-  .footer .footer__col { grid-column: auto / span 4; }
+  .footer .footer__col { grid-column: auto / span 6; }
   .form-box { padding: 0; background: none; }
 }
 @media (max-width: 639px) {
@@ -182,7 +185,7 @@
 .ui-cal__ev.is-now .ui-cal__date { background: var(--u-bg); box-shadow: inset 0 0 0 2px var(--u-ink); }
 .ui-cal__ev.is-now .ui-cal__date :is(b, i) { color: var(--u-ink); }
 .ui-cal__date i { color: var(--u-ink); }
-@media (min-width: 1024px) and (max-width: 1279px) { #products .panel { --p-h: 170px; } #products .card > p:not(.chip) { display: none; } #products .panel { --p-h: 130px; } .inv-mock__msg { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #products .grid.fill > .card { grid-column: span 4; } #products .panel { --p-h: 130px; } .inv-mock__msg { display: none; } }
 @media (max-width: 1279px) { .mini-inv--card .mini-inv__venue { display: none; } }
 @media (max-width: 1023px) { .inv-mock__names { font-size: 30px; } }
 @media (min-width: 1024px) { #contact-form > .wrap { display: grid; align-content: center; } }
@@ -191,3 +194,31 @@ footer.footer--statement { padding-top: var(--s-8); }
 .inv-mock__details { margin: 20px 0 24px; }
 @media (max-width: 639px) { .mini-inv--card .mini-inv__date { display: none; } .mini-inv--card { padding: 22px 28px; } .mini-inv--card .mini-inv__names { margin: 0; } }
 @media (max-width: 639px) { .inv-mock__details { margin: 10px 0 12px; } .inv-mock { padding-top: 20px; } }
+
+/* ---- About: the statement on top, what Metro's does along the foot of the screen */
+#about > .wrap.about { display: flex; flex-direction: column; justify-content: center; gap: clamp(48px, 9vh, 112px); }
+.work { list-style: none; margin: 0; padding: 0; row-gap: var(--s-7); }
+.work__item { display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.work__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--s-2); border-radius: var(--r-md, 12px); background: var(--surface); color: var(--accent); }
+.work__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.work__item h3 { margin: 0; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.01em; }
+.work__item p { margin: 0; max-width: 36ch; }
+.footer__soon { color: var(--muted); }
+@media (min-width: 640px) and (max-width: 1023px) { .work__item { grid-column: auto / span 4; } .work__item h3 { font-size: 18px; } }
+@media (max-width: 639px) {
+  #about > .wrap.about { gap: var(--s-7); }
+  .work { row-gap: var(--s-5); }
+  .work__item { grid-template-columns: 40px 1fr; column-gap: var(--s-4); row-gap: 2px; padding-top: var(--s-4); }
+  .work__icon { grid-row: span 2; width: 40px; height: 40px; margin: 0; } .work__icon svg { width: 20px; height: 20px; }
+  .work__item h3 { font-size: 17px; }
+}
+.footer__soon::before { content: " · "; }
+@media (max-width: 639px) {
+  .footer .footer__col ul a:has(.footer__soon) { flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 4px; }
+  .footer__soon { font-size: 13px; } .footer__soon::before { content: none; }
+  .close__word { font-size: 24vw; }
+}
+@media (max-width: 1023px) { .nav.is-open .menu-card { display: none; } }
+
+@media (max-width: 1279px) { .footer .footer__col ul a:has(.footer__soon) { flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 4px; } .footer__soon { font-size: 13px; } .footer__soon::before { content: none; } }
+@media (max-width: 639px) { #features > .wrap > .grid:last-child .panel { --p-h: 230px; } }

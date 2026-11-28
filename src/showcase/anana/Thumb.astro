@@ -1,0 +1,11 @@
+---
+// anana's small picture, for its product card and the menu: a little invitation card.
+import { sample } from "./content";
+const { corner = false } = Astro.props;
+---
+<div class={corner ? "mini-inv at-corner" : "mini-inv mini-inv--card"} aria-hidden="true">
+  <p class="mini-inv__eyebrow">{sample.event}</p>
+  <p class="mini-inv__names">Adam <span>&amp;</span> Hawa</p>
+  <p class="mini-inv__date">{sample.dateShort}</p>
+  {!corner && <p class="mini-inv__venue">{sample.venue}</p>}
+</div>

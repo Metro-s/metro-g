@@ -3,7 +3,23 @@
 The landing page for Metro's, live at **https://metro-s.github.io**. Built with [Astro](https://astro.build) as a fully static site and deployed to GitHub Pages.
 
 ## Edit the words
-All the text is in **`src/content/site.ts`**, in page order. Change it there; you don't need to touch the layout in `src/pages/index.astro`.
+Metro's own text (the product list, About, Contact, the footer) is in **`src/content/site.ts`**.
+The text about the newest live product (the hero, its product section and its features) is in that
+product's showcase folder, today **`src/showcase/anana/content.ts`**. You don't need to touch the
+layout in `src/pages/index.astro`.
+
+## When a new product launches
+The hero, the product section and the features always show the newest live product. To switch them:
+
+1. In `src/content/site.ts`, find the product in `products`: set `status: "live"`, add its `url`
+   and `action` (the button, e.g. `"Try it"`), and move it to the top of the list.
+2. Copy the folder `src/showcase/anana` to `src/showcase/<the product's id>` and change the words in
+   its `content.ts` and the screens in its `.astro` files.
+3. Add it to the list in `src/showcase/index.ts`, the same way anana is listed.
+
+The nav's Products menu, the product cards and the footer update by themselves from step 1. Until
+step 3 is done, the page keeps showing the last product that has a showcase, and `npm run build`
+prints a reminder.
 
 ## Preview on your computer
 ```bash
@@ -27,7 +43,9 @@ Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes `di
 
 ## Structure
 ```
-src/content/site.ts    all the copy
+src/content/site.ts    Metro's copy and the product list
+src/showcase/          one folder per product with a showcase (its words and screens)
+src/showcase/index.ts  picks the newest live product to show
 src/pages/index.astro  the page
 public/site.css        page styles (theme switch, the anana mock-ups)
 public/theme.js        System / Light / Dark switch, saved on the device

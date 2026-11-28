@@ -2,25 +2,25 @@
 // Metro's landing page. The words come from src/content/site.ts; this file is layout only.
 // The kit (system.css, motion, moments, UI fragments) is served as plain files from public/assets.
 import {
-  site, nav, hero, sample, guests, heroChat, appFrame, features, about, products, contact, closing,
-  ANANA_URL, CONTACT_EMAIL, FORM_ENDPOINT,
+  site, nav, hero, products, statusLabel, productsSection, about, contact, closing,
+  CONTACT_EMAIL, FORM_ENDPOINT,
 } from "../content/site";
+import { featured, showcase, showcases } from "../showcase";
 
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 const chev = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const attending = guests.filter((g) => g.reply.startsWith("Attending")).length;
-// December 2026 starts on a Tuesday; the grid runs Monday to Sunday.
-const decDays = [
-  { d: 30, out: true }, ...Array.from({ length: 31 }, (_, i) => ({ d: i + 1, out: false })),
-  { d: 1, out: true }, { d: 2, out: true }, { d: 3, out: true },
-];
-const calStart = 1, calEnd = 14;
-const dayClass = (x: { d: number; out: boolean }) =>
-  x.out ? "ui-cal__d is-out"
-  : x.d === calStart ? "ui-cal__d is-start"
-  : x.d === calEnd ? "ui-cal__d is-end"
-  : x.d > calStart && x.d < calEnd ? (x.d === 12 ? "ui-cal__d is-in is-mark" : "ui-cal__d is-in")
-  : "ui-cal__d";
+const fh = showcase.content.hero;
+const { HeroWindow, Product, Features, Thumb } = showcase;
+const live = products.filter((p) => p.status === "live");
+const next = products.filter((p) => p.status !== "live");
+const words = ["no", "one", "two", "three", "four", "five", "six"];
+const andList = (a: string[]) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const closingLine = `${andList(live.map((p) => p.name))} ${live.length === 1 ? "is" : "are"} live${next.length ? `, and ${words[next.length] ?? next.length} more ${next.length === 1 ? "is" : "are"} on the way` : ""}.`;
+const workIcons: Record<string, string> = {
+  apps: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  client: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>',
+  run: '<rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.25h.01M8 16.75h.01"/>',
+};
 const mailto = `mailto:${CONTACT_EMAIL}`;
 ---
 <!doctype html>
@@ -116,34 +116,27 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>{site.name}</a>
     <nav class="nav__links" aria-label="Main">
-      {nav.links.map((l) => l.menu ? (
-        <div class="nav__item">
-          <a class="nav__link" href={l.href}>{l.label} <Fragment set:html={chev} /></a>
-          <div class="nav__menu">
-            <div class="wrap grid">
-              {nav.menu.columns.map((col) => (
-                <div class="menu-col span-3">
-                  <p class="t-label">{col.label}</p>
-                  {col.items.map((it) => <a href={it.href}>{it.name}<span>{it.line}</span></a>)}
-                </div>
-              ))}
-              <a class="menu-card span-3 start-10" href={nav.menu.card.href}>
-                <div class="panel"><div class="stage stage--fade-br">
-                  <div class="mini-inv at-corner" aria-hidden="true">
-                    <p class="mini-inv__eyebrow">{sample.event}</p>
-                    <p class="mini-inv__names">{sample.couple}</p>
-                    <p class="mini-inv__date">{sample.dateShort}</p>
-                  </div>
-                </div></div>
-                <span class="t-card">{nav.menu.card.title}</span>
-                <span class="t-small muted">{nav.menu.card.line}</span>
-              </a>
+      <div class="nav__item">
+        <a class="nav__link" href="#products">{nav.products} <Fragment set:html={chev} /></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">{nav.menuLive}</p>
+              {live.map((p) => <a href={p.url ?? "#products"}>{p.name}<span>{p.line}</span></a>)}
             </div>
+            <div class="menu-col span-3">
+              <p class="t-label">{nav.menuNext}</p>
+              {next.map((p) => <a href="#products">{p.name}<span>{statusLabel[p.status]}</span></a>)}
+            </div>
+            <a class="menu-card span-3 start-10" href={featured.url ?? "#products"}>
+              <div class="panel"><div class="stage stage--fade-br"><Thumb corner /></div></div>
+              <span class="t-card">{featured.name} is live</span>
+              <span class="t-small muted">{featured.line}</span>
+            </a>
           </div>
         </div>
-      ) : (
-        <div class="nav__item"><a class="nav__link" href={l.href}>{l.label}</a></div>
-      ))}
+      </div>
+      {nav.links.map((l) => <div class="nav__item"><a class="nav__link" href={l.href}>{l.label}</a></div>)}
     </nav>
     <div class="nav__actions">
       <div class="theme-switch" role="group" aria-label={nav.theme.label}>
@@ -157,7 +150,6 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z"/></svg><span class="sr-only">{nav.theme.dark}</span>
         </button>
       </div>
-      <a class="btn btn--primary" href={ANANA_URL}>{site.mainAction}</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -169,245 +161,72 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#anana"><span>{hero.pill}</span><span class="muted pill__more">{hero.pillMuted}</span></a>
-        <h1 id="hero-h">{hero.h1}</h1>
-        <p class="hero__lead">{hero.lead}</p>
+        <a class="pill" href="#latest"><span>{fh.pill}</span><span class="muted pill__more">{fh.pillMuted}</span></a>
+        <h1 id="hero-h">{fh.h1}</h1>
+        <p class="hero__lead">{fh.lead}</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href={ANANA_URL}>{site.mainAction}<Fragment set:html={arrow} /></a>
+          <a class="btn btn--primary" href={featured.url}>{featured.action}<Fragment set:html={arrow} /></a>
           <a class="btn btn--secondary" href="#contact-form">{hero.secondary}</a>
         </div>
       </div>
-      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label={hero.windowLabel}>
-        <div class="ly-piece d-win d-win--dark" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>{sample.couple}</b> · {sample.event}</span><span class="sp"></span><span>anana · Replies</span></div>
-          <div class="d-win__body">
-            <div class="inbox">
-              <div class="q">Search guests</div>
-              {guests.slice(0, 4).map((g, i) => (
-                <div class={i === 0 ? "t is-on" : "t"}><i data-tone={g.tone}>{g.initials}</i><b>{g.name}</b><time>{g.age}</time><span>{g.reply}</span></div>
-              ))}
-            </div>
-            <div class="convo">
-              <div class="d-chat" data-ly-steps="900">
-                <div class="d-msg d-msg--me">{heroChat.guestMessage}<small>Siti Aminah · RSVP</small></div>
-                <div class="d-tool" data-step>{heroChat.tool}</div>
-                <div class="d-msg d-msg--bot" data-step>{heroChat.summary}<small>{heroChat.summaryNote}</small></div>
-                <div class="acts" data-step>{heroChat.actions.map((a) => <span>{a}</span>)}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HeroWindow />
     </div></div>
   </section>
 
-  <section class="section" id="anana" style="--h: 1" aria-labelledby="anana-h">
-    <div class="wrap">
-      <div class="grid">
-        <h2 id="anana-h" class="span-5">{appFrame.h2}</h2>
-        <div class="span-6 start-7 stack-4">
-          <p class="muted">{appFrame.text}</p>
-          <p><a class="link" href="#features">{appFrame.link}</a></p>
-        </div>
-      </div>
-      <div class="ui app fill" role="img" aria-label={appFrame.label} data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="New" data-work="Adding" data-done="Added">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb"><span class="app-brand" aria-hidden="true">a</span>anana <i>/</i> <b>Replies</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Replies<em>{guests.length}</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Attending<em>{attending}</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 5.5l5 5"/></svg>Not attending<em>{guests.length - attending}</em></span>
-                <span class="ui-win__label">Invitation</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Details</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Photos</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Share</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Guest</span><span>Reply</span><span>Status</span><span>Age</span></div>
-                <ul class="ui-win__rows">
-                  {guests.map((g) => (
-                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone={g.tone}>{g.initials}</span><span class="ui-win__who">{g.name}</span><span class="ui-win__sub">{g.reply}</span><span class={g.status === "done" ? "ui-win__st is-done" : "ui-win__st"} data-st>{g.status === "done" ? "Added" : "New"}</span><span class="ui-win__age">{g.age}</span></li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open">
-          <article class="inv-mock">
-            <p class="inv-mock__eyebrow">{sample.event}</p>
-            <p class="inv-mock__names">Adam <span>&amp;</span> Hawa</p>
-            <p class="inv-mock__date">{sample.dateShort}</p>
-            <p class="inv-mock__msg">{sample.message}</p>
-                        <dl class="inv-mock__details">
-              <div><dt>Date</dt><dd>{sample.dateLong}</dd></div>
-              <div><dt>Time</dt><dd>{sample.time}</dd></div>
-              <div><dt>Venue</dt><dd>{sample.venue}, {sample.town}</dd></div>
-            </dl>
-                        <div class="inv-mock__rsvp">
-              <p class="inv-mock__q">{appFrame.rsvpQuestion}</p>
-              <p class="inv-mock__by">{sample.rsvpBy}</p>
-              <div class="inv-mock__choices"><span class="is-on"><i></i>{appFrame.rsvpYes}</span><span><i></i>{appFrame.rsvpNo}</span></div>
-              <div class="inv-mock__field"><span>Your name</span><b>Siti Aminah</b></div>
-              <div class="inv-mock__field"><span>Guests</span><b>3</b></div>
-              <span class="inv-mock__send">{appFrame.rsvpSend}</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Product />
 
-  <section class="section g2" id="features" aria-labelledby="features-h">
+
+  <Features />
+
+
+  <section class="section" id="products" style="--h: 1" aria-labelledby="products-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head"><h2 id="features-h">{features.h2}</h2></div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3>{features.cards[0].title}</h3>
-            <p>{features.cards[0].text}</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
-                <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                  <div class="ui-head">
-                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M2.5 6.5h11"/></svg>
-                    <div class="ui-title">Designs</div>
-                    <span class="ui-spacer"></span>
-                    <div class="ui-meta">1 of 6 chosen</div>
+      <div class="section-head"><h2 id="products-h">{productsSection.h2}</h2></div>
+      <div class="grid fill">
+        {products.map((p) => {
+          const S = showcases[p.id];
+          const inner = (
+            <>
+              <p class={p.status === "live" ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <div class="panel">
+                {S ? (
+                  <div class="stage stage--fade-b"><S.Thumb /></div>
+                ) : (
+                  <div class="stage locked" aria-hidden="true">
+                    <div class="locked__ui"><i></i><i></i><i></i><i></i><i></i></div>
+                    <span class="locked__lock"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
                   </div>
-                  <ul class="ui-toggles__list">
-                    {features.designs.map((d) => (
-                      <li class="ui-tg">
-                        <span class="ui-tg__text"><span class="ui-tg__label">{d.name}</span><span class="ui-tg__sub">{d.sub}</span></span>
-                        <span class={d.on ? "ui-switch is-on" : "ui-switch"} aria-hidden="true"><i></i></span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>{features.cards[1].title}</h3>
-            <p>{features.cards[1].text}</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
-                <div class="ui ui-panel lang-panel" aria-hidden="true">
-                  <div class="ui-head"><div class="ui-title">Invitation language</div><span class="ui-spacer"></span><div class="ui-meta">Guests read</div></div>
-                  <ul class="lang-panel__list">
-                    {features.languages.map((l, i) => (
-                      <li class={i === 1 ? "is-on" : ""}><span class="lang-panel__code">{l.code}</span><span>{l.title}</span></li>
-                    ))}
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>{features.cards[2].title}</h3>
-          <p>{features.cards[2].text}</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:16px">
-              <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start={calStart} data-end={calEnd} data-month="Dec">
-                <div class="ui-cal__head">
-                  <div class="ui-cal__month">{features.calendar.month} <span>{features.calendar.year}</span></div>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>{features.calendar.range}</span>
-                  <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
-                  <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
-                </div>
-                <div class="ui-cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
-                <div class="ui-cal__days">
-                  {decDays.map((x) => x.out ? <span class={dayClass(x)}><b>{x.d}</b></span> : <span class={dayClass(x)} data-d={x.d}><b>{x.d}</b></span>)}
-                </div>
-                <div class="ui-cal__events">
-                  {features.calendar.events.map((e) => (
-                    <div class="ui-cal__ev" data-ev={e.day}>
-                      <span class="ui-cal__date"><b>{e.day}</b><i>Dec</i></span>
-                      <span class="ui-cal__evtext"><span class="ui-cal__evtitle">{e.title}</span><span class="ui-cal__evsub">{e.sub}</span></span>
-                    </div>
-                  ))}
-                </div>
+                )}
               </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>{features.cards[3].title}</h3>
-          <p>{features.cards[3].text}</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:48px;--ay-sm:16px" data-ui-loop>
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  {features.notes.map((n, i) => (
-                    <li class="ui-note">
-                      {i === 0
-                        ? <span class="ui-note__ico ui-note__ico--app"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="18" height="18"></span>
-                        : <span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16">{i === 1 ? <><rect x="3" y="3" width="4" height="4"/><rect x="9" y="3" width="4" height="4"/><rect x="3" y="9" width="4" height="4"/><path d="M9.5 9.5h3v3h-3z"/></> : <path d="M6.5 9.5 9.5 6.5M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1"/>}</svg></span>}
-                      <span class="ui-note__text"><span class="ui-note__title">{n.title}<time>{n.time}</time></span><span class="ui-note__body">{n.body}</span></span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
+            </>
+          );
+          return p.status === "live" && p.url ? (
+            <a class="card card--row card--open card--link span-4" href={p.url}>{inner}<span class="link">{p.link}<Fragment set:html={arrow} /></span></a>
+          ) : (
+            <article class="card card--row card--open span-4">{inner}</article>
+          );
+        })}
       </div>
     </div>
   </section>
 
   <section class="section statement" id="about" style="--h: 1" data-moment="word-highlight" aria-labelledby="about-h">
-    <div class="wrap">
-      <h2 class="t-label" id="about-h">{about.label}</h2>
-      <p class="mo-wh__text" set:html={about.statement}></p>
-    </div>
-  </section>
-
-  <section class="section" id="products" style="--h: 1" aria-labelledby="products-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="products-h">{products.h2}</h2></div>
-      <div class="grid fill">
-        {products.cards.map((p) => p.live ? (
-          <a class="card card--row card--open card--link span-4" href={ANANA_URL}>
-            <p class="chip chip--live">{p.chip}</p>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-            <div class="panel">
-              <div class="stage stage--fade-b">
-                <div class="mini-inv mini-inv--card" aria-hidden="true">
-                  <p class="mini-inv__eyebrow">{sample.event}</p>
-                  <p class="mini-inv__names">Adam <span>&amp;</span> Hawa</p>
-                  <p class="mini-inv__date">{sample.dateShort}</p>
-                  <p class="mini-inv__venue">{sample.venue}</p>
-                                  </div>
-              </div>
-            </div>
-            <span class="link">{p.link}<Fragment set:html={arrow} /></span>
-          </a>
-        ) : (
-          <article class="card card--row card--open span-4">
-            <p class="chip">{p.chip}</p>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-            <div class="panel">
-              <div class="stage locked" aria-hidden="true">
-                <div class="locked__ui"><i></i><i></i><i></i><i></i><i></i></div>
-                <span class="locked__lock"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
-              </div>
-            </div>
-          </article>
-        ))}
+    <div class="wrap about">
+      <div>
+        <h2 class="t-label" id="about-h">{about.label}</h2>
+        <p class="mo-wh__text" set:html={about.statement}></p>
       </div>
+      <ul class="work grid">
+        {about.work.map((w) => (
+          <li class="work__item span-4">
+            <span class="work__icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={workIcons[w.icon]}></svg></span>
+            <h3>{w.title}</h3>
+            <p class="muted">{w.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -418,7 +237,6 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
           <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></span>
           <h2 id="write-h">{contact.h2}</h2>
           <p class="t-lead muted">{contact.text}</p>
-          <p class="muted">{contact.work}</p>
         </div>
         <div class="span-6 start-7 form-box">
           <form class="form" action={mailto} method="post" enctype="text/plain" data-endpoint={FORM_ENDPOINT} data-sent={contact.sent} novalidate>
@@ -447,8 +265,7 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">{closing.h2}</h2><p class="t-lead">{closing.line}</p></div>
-        <a class="btn btn--primary" href={ANANA_URL}>{site.mainAction}<Fragment set:html={arrow} /></a>
+        <div><h2 id="close-h">{closing.h2}</h2><p class="t-lead">{closingLine}</p></div>
       </div>
       <p class="close__word" aria-hidden="true">{site.name}</p>
     </div>
@@ -457,9 +274,12 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
         <div class="span-6 stack-4">
           <p class="footer__lede">{closing.lede}</p>
         </div>
-        {closing.columns.map((c) => (
-          <div class="span-2 footer__col"><h3>{c.title}</h3><ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
-        ))}
+        <div class="span-3 footer__col"><h3>{closing.productsTitle}</h3><ul>
+          {products.map((p) => <li><a href={p.status === "live" && p.url ? p.url : "#products"}>{p.name}{p.status !== "live" && <span class="footer__soon">{statusLabel[p.status]}</span>}</a></li>)}
+        </ul></div>
+        <div class="span-3 footer__col"><h3>{closing.companyTitle}</h3><ul>
+          {closing.companyLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul></div>
       </div>
       <div class="footer__legal">
         <span>{closing.copyright}</span>
