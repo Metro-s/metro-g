@@ -1,0 +1,49 @@
+{
+  "brand": "Metro's",
+  "tagline": "Apps from Metro's",
+  "brief": "An ICT company founded in 2026 that designs, builds and runs its own apps, starting with anana for online wedding invitations. The logo is the name itself, set inside a tile like an app icon, in the website's green, near-black and lime.",
+  "adjectives": [
+    "clear",
+    "friendly",
+    "made to last",
+    "app-first"
+  ],
+  "criteria": "Success: the name is read, not guessed; it looks like an app company; it works on the site's light and dark themes and in one colour.",
+  "mockups": [
+    "app-icon",
+    "website",
+    "social",
+    "favicon-tab",
+    "business-card",
+    "sticker"
+  ],
+  "nav": [
+    "Products",
+    "About",
+    "Contact"
+  ],
+  "brand_color": "#3e6a0c",
+  "tile_color": "#3e6a0c",
+  "greyscale": false,
+  "final": true,
+  "designer": "Metro's",
+  "concepts": [
+    {
+      "name": "Metro's Tile",
+      "symbol": "metros-logo-square.svg",
+      "lockup": "metros-logo-wide.svg",
+      "avatar": "metros-mark-small.svg",
+      "symbol_on_tile": "metros-logo-square-fullbleed.svg",
+      "symbol_on_dark": "metros-logo-square.svg",
+      "lockup_on_dark": "metros-logo-wide.svg",
+      "idea": "The name inside an app tile: the o is a rounded square and the apostrophe is a lime tile, like icons on a phone.",
+      "rationale": [
+        "The name is the logo, so people remember Metro's, not a symbol",
+        "The square o and the tile apostrophe say 'we make apps' without a picture",
+        "Green, near-black and lime from the website; the lime tile is the one accent",
+        "For a browser tab, where the name is too small to read, the o' cut stands in"
+      ]
+    }
+  ],
+  "recommendation": "Use the green tile as the main logo, the near-black tile on light photos, and the one-colour cut-out for print in a single ink."
+}

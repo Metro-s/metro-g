@@ -1,12 +1,12 @@
 {
- "start": "2026-11-28T22:51:16.750Z",
+ "start": "2026-11-28T23:38:04.791Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-28T22:53:19.994Z",
+   "at": "2026-11-28T23:40:09.707Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -24,11 +24,11 @@
   "category": "apps from an ICT studio; first app anana, online wedding invitations",
   "primary": "Try anana",
   "rounds": 3,
-  "start": "2026-11-28T22:51:16.750Z",
+  "start": "2026-11-28T23:38:04.791Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "a0261ae8192a377d",
+ "fp": "4ea137eaf258ac02",
  "page": "dist/index.html",
  "found": {
   "fails": [],
@@ -88,16 +88,6 @@
    },
    {
     "check": "nav-labels",
-    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"M Metro's\"",
-    "msg": "\"M Metro's\" opens a section headed \"We make apps, starting with weddings\"",
-    "fix": "name each nav link after the heading of the section it opens",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav-labels",
     "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Contact\"",
     "msg": "\"Contact\" opens a section headed \"Write to Metro's\"",
     "fix": "name each nav link after the heading of the section it opens",
@@ -123,6 +113,16 @@
     "fix": "send the form to the client's address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report",
     "widths": [
      1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
     ],
     "from": "consistency"
    },
@@ -189,12 +189,12 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 119,
+   "consistency": 120,
    "layout": 5
   }
  },
  "open": [],
  "waived": [],
  "warnCount": 15,
- "at": "2026-11-28T22:53:19.995Z"
+ "at": "2026-11-28T23:40:09.708Z"
 }

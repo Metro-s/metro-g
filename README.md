@@ -38,7 +38,6 @@ Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes `di
 | Your real email address | `CONTACT_EMAIL` in `src/content/site.ts` (now `hello@metros.example`, a stand-in) |
 | Formspree form (optional) | `FORM_ENDPOINT` in `src/content/site.ts`, e.g. `https://formspree.io/f/abcd1234`; until then the form opens the visitor's email app |
 | Social accounts | the empty `<div class="socials">` in the footer of `src/pages/index.astro` |
-| Logo | the "M" mark in the nav and footer, and `public/favicon.svg` |
 | Share picture | `public/share.jpg` (1200×630), used when the link is shared |
 
 ## Structure
@@ -49,5 +48,7 @@ src/showcase/index.ts  picks the newest live product to show
 src/pages/index.astro  the page
 public/site.css        page styles (theme switch, the anana mock-ups)
 public/theme.js        System / Light / Dark switch, saved on the device
+brand/                 the logo: files, colours and rules (brand/README.md)
+public/logo.svg        the logo in the nav; favicons and app icons sit beside it
 public/assets/         the design system (styles, motion, UI pieces, icons)
 ```

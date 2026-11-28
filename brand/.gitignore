@@ -1,0 +1,5 @@
+work/renders/
+work/wm/*.png
+work/icon/*.png
+work/_g.*
+work/__pycache__/
