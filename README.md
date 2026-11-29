@@ -48,7 +48,7 @@ src/showcase/index.ts  picks the newest live product to show
 src/pages/index.astro  the page
 public/site.css        page styles (theme switch, the anana mock-ups)
 public/theme.js        System / Light / Dark switch, saved on the device
-brand/                 the logo: files, colours and rules (brand/README.md)
-public/logo.svg        the logo in the nav; favicons and app icons sit beside it
+brand/                 the logo: brand/metros-logo-2026-11 is the current hand-drawn logo; the rest is the earlier tile kit
+public/logo-light.png  the logo in the nav (logo-dark.png on the dark theme); favicons and app icons sit beside it
 public/assets/         the design system (styles, motion, UI pieces, icons)
 ```
