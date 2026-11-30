@@ -163,7 +163,7 @@
 @media (max-width: 639px) {
   .pill__more { display: none; }
   #products .panel { --p-h: 140px; }
-  .inv-mock__field:nth-of-type(n+3) { display: none; }
+  .inv-mock__field:nth-of-type(n+2), .inv-mock__rsvp .inv-mock__q { display: none; }
   .mini-inv--card .mini-inv__eyebrow { display: none; }
   .form-box .t-small { display: none; }
   #products article.card .panel { display: none; }
@@ -228,3 +228,7 @@ footer.footer--statement { padding-top: var(--s-8); }
 @media (max-width: 639px) { .nav .nav__logo img { height: 38px; } }
 /* the hand-drawn logo: black outline on light, yellow on dark (data-mode is set before paint by the head script) */
 :root[data-mode="dark"] .nav .nav__logo .logo--on-light, :root:not([data-mode="dark"]) .nav .nav__logo .logo--on-dark { display: none; }
+/* anana's family contacts on the sample invitation: a bordered WhatsApp icon beside each name */
+.inv-mock__wa { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid #d9d9d4; border-radius: 999px; }
+.inv-mock__wa img { width: 16px; height: 16px; }
+.inv-mock__rsvp .inv-mock__send { margin: 0 0 18px; }

@@ -13,7 +13,7 @@ export const site = {
   name: "Metro's",
   title: "Metro's: an ICT company building apps, starting with anana for weddings",
   description:
-    "Metro's is an ICT company founded in 2026. Its first app, anana, gives couples an online wedding invitation with RSVPs, from RM2 a day.",
+    "Metro's is an ICT company founded in 2026. Its first app, anana, makes online wedding invitations from RM5. Its second, Estro, an online vinyl record shop, is on the way.",
   url: "https://metro-s.github.io/",
 };
 
@@ -42,17 +42,17 @@ export const products: Product[] = [
     name: "anana",
     status: "live",
     line: "Online wedding invitations",
-    text: "Online wedding invitations with RSVPs, live now in three languages.",
+    text: "Online wedding invitations in eight designs and three languages, live now.",
     url: ANANA_URL,
     action: "Try anana",
     link: "Visit anana",
   },
   {
-    id: "second-app",
-    name: "Metro's second app",
+    id: "estro",
+    name: "Estro",
     status: "soon",
-    line: "In development",
-    text: "Our second product is in development. It joins anana here once it is ready.",
+    line: "Vinyl record shop",
+    text: "An online shop for new and used vinyl records, based in Malaysia and shipping across Southeast Asia.",
   },
   {
     id: "third-app",
@@ -90,7 +90,7 @@ export const about = {
   statement:
     "Metro's is an ICT company that started in 2026. We design, build and run our own apps. We began with the day families plan for a year, and anana is <strong>the first</strong> of several.",
   work: [
-    { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first." },
+    { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, and Estro is next." },
     { icon: "client", title: "Apps for clients", text: "We also build for clients: web apps, mobile apps and digital tools." },
     { icon: "run", title: "Running the apps we launch", text: "We run what we launch: hosting, fixes and updates." },
   ],

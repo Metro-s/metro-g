@@ -1,20 +1,20 @@
 ---
-// anana's picture in the hero: the replies window on the painted ground.
-import { hero, sample, guests, heroChat } from "./content";
+// anana's picture in the hero: the couple's filled-in steps and the invitation going out on WhatsApp.
+import { hero, sample, steps, heroChat } from "./content";
 ---
 <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label={hero.windowLabel}>
         <div class="ly-piece d-win d-win--dark" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>{sample.couple}</b> · {sample.event}</span><span class="sp"></span><span>anana · Replies</span></div>
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>{sample.couple}</b> · {sample.event}</span><span class="sp"></span><span>anana · Share</span></div>
           <div class="d-win__body">
             <div class="inbox">
-              <div class="q">Search guests</div>
-              {guests.slice(0, 4).map((g, i) => (
-                <div class={i === 0 ? "t is-on" : "t"}><i data-tone={g.tone}>{g.initials}</i><b>{g.name}</b><time>{g.age}</time><span>{g.reply}</span></div>
+              <div class="q">Your invitation</div>
+              {steps.map((g, i) => (
+                <div class={i === 0 ? "t is-on" : "t"}><i data-tone={g.tone}>{g.initials}</i><b>{g.name}</b><time>{g.age}</time><span>{g.detail}</span></div>
               ))}
             </div>
             <div class="convo">
               <div class="d-chat" data-ly-steps="900">
-                <div class="d-msg d-msg--me">{heroChat.guestMessage}<small>Siti Aminah · RSVP</small></div>
+                <div class="d-msg d-msg--me">{heroChat.shareMessage}<small>{heroChat.shareNote}</small></div>
                 <div class="d-tool" data-step>{heroChat.tool}</div>
                 <div class="d-msg d-msg--bot" data-step>{heroChat.summary}<small>{heroChat.summaryNote}</small></div>
                 <div class="acts" data-step>{heroChat.actions.map((a) => <span>{a}</span>)}</div>

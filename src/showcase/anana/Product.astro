@@ -1,7 +1,7 @@
 ---
-// anana's product section: its replies list beside the invitation guests open.
-import { sample, guests, appFrame } from "./content";
-const attending = guests.filter((g) => g.reply.startsWith("Attending")).length;
+// anana's product section: its eight designs beside the invitation guests open.
+import { sample, designs, contacts, appFrame } from "./content";
+const traditional = designs.filter((d) => d.name.startsWith("Traditional")).length;
 ---
   <section class="section" id="latest" style="--h: 1" aria-labelledby="latest-h">
     <div class="wrap">
@@ -14,28 +14,28 @@ const attending = guests.filter((g) => g.reply.startsWith("Attending")).length;
       </div>
       <div class="ui app fill" role="img" aria-label={appFrame.label} data-ui-pause-host>
         <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="New" data-work="Adding" data-done="Added">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Preview" data-work="Opening" data-done="Seen">
             <div class="ui-win__bar">
               <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb"><span class="app-brand" aria-hidden="true">a</span>anana <i>/</i> <b>Replies</b></span>
+              <span class="ui-win__crumb"><span class="app-brand" aria-hidden="true">a</span>anana <i>/</i> <b>Designs</b></span>
               <span class="ui-spacer"></span>
               <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
             </div>
             <div class="ui-win__body">
               <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Replies<em>{guests.length}</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Attending<em>{attending}</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 5.5l5 5"/></svg>Not attending<em>{guests.length - attending}</em></span>
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M2.5 6.5h11"/></svg>Designs<em>{designs.length}</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 13V6l5-3.5L13 6v7z"/></svg>Traditional<em>{traditional}</em></span>
                 <span class="ui-win__label">Invitation</span>
                 <span class="ui-win__nav"><span class="ui-win__hash">#</span>Details</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Venue</span>
                 <span class="ui-win__nav"><span class="ui-win__hash">#</span>Photos</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Share</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Contacts</span>
               </nav>
               <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Guest</span><span>Reply</span><span>Status</span><span>Age</span></div>
+                <div class="ui-win__cols" aria-hidden="true"><span>Design</span><span>Look</span><span>Status</span><span>Opening</span></div>
                 <ul class="ui-win__rows">
-                  {guests.map((g) => (
-                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone={g.tone}>{g.initials}</span><span class="ui-win__who">{g.name}</span><span class="ui-win__sub">{g.reply}</span><span class={g.status === "done" ? "ui-win__st is-done" : "ui-win__st"} data-st>{g.status === "done" ? "Added" : "New"}</span><span class="ui-win__age">{g.age}</span></li>
+                  {designs.map((d, n) => (
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone={d.tone}>{d.name.slice(0, 1)}</span><span class="ui-win__who">{d.name}</span><span class="ui-win__sub">{d.sub}</span><span class={n > 2 ? "ui-win__st is-done" : "ui-win__st"} data-st>{n > 2 ? "Seen" : "Preview"}</span><span class="ui-win__age">Watch</span></li>
                   ))}
                 </ul>
               </div>
@@ -54,12 +54,11 @@ const attending = guests.filter((g) => g.reply.startsWith("Attending")).length;
               <div><dt>Venue</dt><dd>{sample.venue}, {sample.town}</dd></div>
             </dl>
                         <div class="inv-mock__rsvp">
-              <p class="inv-mock__q">{appFrame.rsvpQuestion}</p>
-              <p class="inv-mock__by">{sample.rsvpBy}</p>
-              <div class="inv-mock__choices"><span class="is-on"><i></i>{appFrame.rsvpYes}</span><span><i></i>{appFrame.rsvpNo}</span></div>
-              <div class="inv-mock__field"><span>Your name</span><b>Siti Aminah</b></div>
-              <div class="inv-mock__field"><span>Guests</span><b>3</b></div>
-              <span class="inv-mock__send">{appFrame.rsvpSend}</span>
+              <span class="inv-mock__send">{appFrame.directions}</span>
+              <p class="inv-mock__q">{appFrame.contactsTitle}</p>
+              {contacts.map((c) => (
+                <div class="inv-mock__field"><span>{c.name} · {c.role}</span><b class="inv-mock__wa"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="18" height="18"></b></div>
+              ))}
             </div>
           </article>
         </div>

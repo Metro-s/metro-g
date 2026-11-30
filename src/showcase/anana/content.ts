@@ -1,13 +1,13 @@
 // anana's showcase: the words for the hero, the product section and the features while anana is the
 // newest live product (see src/showcase/index.ts). The sample wedding is anana's own example couple
-// (Adam and Hawa); the guests are made up for the picture.
+// (Adam and Hawa); the family contacts are made up for the picture.
 
 export const hero = {
   pill: "anana is live",
   pillMuted: "See the invitation",
   h1: "We make apps, starting with weddings",
-  lead: "Metro's is an ICT company founded in 2026. Our first app, anana, gives couples an online wedding invitation with RSVPs, from RM2 a day.",
-  windowLabel: "anana showing the replies to Adam and Hawa's wedding invitation",
+  lead: "Metro's is an ICT company founded in 2026. Our first app, anana, makes online wedding invitations that open on the date you choose, from RM5 for one day.",
+  windowLabel: "anana sharing Adam and Hawa's wedding invitation on WhatsApp",
 };
 
 export const sample = {
@@ -20,55 +20,66 @@ export const sample = {
   town: "Kuala Lumpur",
   message:
     "Together with our families, we warmly invite you to celebrate our wedding with us.",
-  rsvpBy: "Please reply by 1 December",
 };
 
-export const guests = [
-  { initials: "SA", name: "Siti Aminah", reply: "Attending · 3 guests", tone: 1, age: "2m", status: "open" },
-  { initials: "FH", name: "Farid Hakim", reply: "Attending · 2 guests", tone: 3, age: "9m", status: "open" },
-  { initials: "ML", name: "Mei Ling Tan", reply: "Attending · 1 guest", tone: 4, age: "21m", status: "open" },
-  { initials: "RK", name: "Rajesh Kumar", reply: "Attending · 4 guests", tone: 2, age: "1h", status: "done" },
-  { initials: "NA", name: "Nurul Ain", reply: "Not attending", tone: 5, age: "2h", status: "done" },
-  { initials: "ZI", name: "Zulkifli Ismail", reply: "Attending · 2 guests", tone: 3, age: "3h", status: "done" },
-  { initials: "KS", name: "Kavitha Subramaniam", reply: "Attending · 2 guests", tone: 1, age: "5h", status: "done" },
-  { initials: "HY", name: "Hafiz Yusof", reply: "Attending · 4 guests", tone: 4, age: "1d", status: "done" },
-  { initials: "WL", name: "Wong Li Wei", reply: "Not attending", tone: 2, age: "1d", status: "done" },
-  { initials: "AR", name: "Aisyah Rahman", reply: "Attending · 3 guests", tone: 5, age: "2d", status: "done" },
+// The editor's six steps, as anana names them, in the hero's list.
+export const steps = [
+  { initials: "1", name: "Couple & design", detail: "Floral", tone: 1, age: "Done" },
+  { initials: "2", name: "Wedding details", detail: "12 December 2026, 11:00", tone: 3, age: "Done" },
+  { initials: "3", name: "Venue", detail: "Dewan Seri Kenanga", tone: 4, age: "Done" },
+  { initials: "4", name: "Photos", detail: "Up to seven photos", tone: 2, age: "Done" },
 ];
 
 export const heroChat = {
-  guestMessage: "Insya-Allah we will be there. Congratulations, Adam and Hawa!",
-  tool: "Adding Siti Aminah's reply to your list",
-  summary: "46 guests attending so far. Replies close on 1 December, eleven days before the reception.",
-  summaryNote: "Replies",
+  shareMessage: "Assalamualaikum, here is the invitation to our wedding on 12 December. We hope to see you there!",
+  shareNote: "Adam & Hawa · WhatsApp",
+  tool: "The invitation opens on 1 December at 00:00",
+  summary: "Guests tap Open invitation and get directions to the venue. It closes by itself on 14 December.",
+  summaryNote: "anana",
   actions: ["Share on WhatsApp", "QR code"],
 };
 
+// The eight designs, as anana lists them.
+export const designs = [
+  { name: "Minimalist", sub: "Clean type, neutral colours", tone: 1 },
+  { name: "Floral", sub: "Soft pastel flowers", tone: 5 },
+  { name: "Luxury", sub: "Dark card, gold accents", tone: 2 },
+  { name: "Traditional", sub: "Malay songket details", tone: 3 },
+  { name: "Traditional Royal", sub: "Royal yellow, bronze songket", tone: 4 },
+  { name: "Traditional Cream", sub: "Cream card, gold songket", tone: 1 },
+  { name: "Modern", sub: "Editorial layout", tone: 3 },
+  { name: "Botanical", sub: "Greenery, earthy colours", tone: 4 },
+];
+
+// Made-up family contacts for the sample invitation.
+export const contacts = [
+  { name: "Encik Ahmad", role: "Bride's father" },
+  { name: "Puan Rosnah", role: "Groom's mother" },
+];
+
 export const appFrame = {
-  h2: "Your invitation and every reply, in one place",
-  text: "Fill in the names, the date and the venue, pick a design and add up to seven photos. Guests open the link, read the invitation and send a reply, which lands in your list.",
+  h2: "Pick a design, and your invitation opens like a card",
+  text: "Choose one of eight designs, fill in the names, the date and the venue, and add up to seven photos. Guests open the link, tap Open invitation, and get directions or WhatsApp your family from the card.",
   link: "See what goes into it",
-  label: "anana's replies list beside the invitation guests open",
-  rsvpQuestion: "Will you attend?",
-  rsvpYes: "Yes, I'll attend",
-  rsvpNo: "Sorry, I can't",
-  rsvpSend: "Send reply",
+  label: "anana's list of eight designs beside the invitation guests open",
+  directions: "Get directions",
+  contactsTitle: "Family contacts",
 };
 
 export const features = {
   h2: "What goes into an anana invitation",
   cards: [
     {
-      title: "Six designs for your invitation",
-      text: "Minimalist, Floral, Luxury, Traditional, Modern or Botanical. Each one carries your names, date, venue and photos.",
+      title: "Eight designs for your invitation",
+      text: "Minimalist, Floral, Luxury, three Traditional colours, Modern or Botanical. Each carries your names, date, venue and photos.",
     },
     {
       title: "3 languages: English, Malay and Indonesian",
-      text: "Every invitation has its own language for the words guests read, from the title down to the reply form.",
+      text: "Every invitation has its own language for the words guests read, from the title down to the directions button.",
     },
     {
       title: "Online for 1 to 90 days, by itself",
-      text: "It opens on the date you pick and closes by itself after 1 to 90 days. Each day costs RM2.",
+      text: "It opens at 00:00 on the date you pick and closes by itself. One day costs RM5 and 30 days cost RM15.",
     },
     {
       title: "Share the invitation on WhatsApp or by QR code",
@@ -76,10 +87,10 @@ export const features = {
     },
   ],
   designs: [
-    { name: "Minimalist", sub: "Neutral colours, clean type", on: true },
-    { name: "Floral", sub: "Soft pastel flowers", on: false },
+    { name: "Minimalist", sub: "Neutral colours, clean type", on: false },
+    { name: "Floral", sub: "Soft pastel flowers", on: true },
     { name: "Luxury", sub: "Dark and gold accents", on: false },
-    { name: "Traditional", sub: "Malay decorative details", on: false },
+    { name: "Traditional", sub: "Three colours of songket", on: false },
     { name: "Modern", sub: "Editorial layout", on: false },
   ],
   languages: [
@@ -92,9 +103,9 @@ export const features = {
     year: "2026",
     range: "Dec 1 – 14",
     events: [
-      { day: "1", title: "Invitation opens", sub: "Guests can open the link" },
+      { day: "1", title: "Invitation opens", sub: "Guests can open the link from 00:00" },
       { day: "12", title: "Wedding Reception", sub: "11:00 at Dewan Seri Kenanga" },
-      { day: "14", title: "Invitation closes", sub: "14 days, RM28" },
+      { day: "14", title: "Invitation closes", sub: "At 23:59, by itself" },
     ],
   },
   notes: [
