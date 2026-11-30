@@ -1,0 +1,44 @@
+---
+// Every Metro's product, each card leading to that product's own page.
+import Base from "../layouts/Base.astro";
+import { products, statusLabel, productsSection, pageOf } from "../content/site";
+import { showcases } from "../showcase";
+const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+---
+<Base title={productsSection.title} description={productsSection.description} path="products">
+  <section class="section" id="products" style="--h: 1" data-enter aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h1 id="products-h">{productsSection.h1}</h1>
+        <p class="t-lead muted">{productsSection.lead}</p>
+      </div>
+      <div class="grid fill">
+        {products.map((p) => {
+          const S = showcases[p.id];
+          const inner = (
+            <>
+              <p class={p.status === "live" ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
+              <h2 class="t-card">{p.name}</h2>
+              <p>{p.text}</p>
+              <div class="panel">
+                {S ? (
+                  <div class="stage stage--fade-b"><S.Thumb /></div>
+                ) : (
+                  <div class="stage locked" aria-hidden="true">
+                    <div class="locked__ui"><i></i><i></i><i></i><i></i><i></i></div>
+                    <span class="locked__lock"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
+                  </div>
+                )}
+              </div>
+            </>
+          );
+          return p.page ? (
+            <a class="card card--row card--open card--link span-4" href={pageOf(p)}>{inner}<span class="link">{p.link}<Fragment set:html={arrow} /></span></a>
+          ) : (
+            <article class="card card--row card--open span-4">{inner}</article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -11,9 +11,9 @@ export const FORM_ENDPOINT = "";
 
 export const site = {
   name: "Metro's",
-  title: "Metro's: an ICT company building apps, starting with anana for weddings",
+  title: "Metro's: an ICT company that designs, builds and runs its own apps",
   description:
-    "Metro's is an ICT company founded in 2026. Its first app, anana, makes online wedding invitations from RM5. Its second, Estro, an online vinyl record shop, is on the way.",
+    "Metro's is an ICT company founded in 2026. We design, build and run our own apps, and build web apps, mobile apps and digital tools for clients.",
   url: "https://metro-s.github.io/",
 };
 
@@ -34,7 +34,11 @@ export type Product = {
   url?: string;
   action?: string; // the button that opens it, e.g. "Try anana"
   link?: string; // the link on its card
+  page?: string; // its own page on this site, e.g. "/anana" (the file src/pages/anana.astro)
 };
+
+// Where a product's name links to: its own page, or the products page until it has one.
+export const pageOf = (p: Product) => p.page ?? "/products";
 
 export const products: Product[] = [
   {
@@ -45,7 +49,8 @@ export const products: Product[] = [
     text: "Online wedding invitations in eight designs and three languages, live now.",
     url: ANANA_URL,
     action: "Try anana",
-    link: "Visit anana",
+    link: "See anana",
+    page: "/anana",
   },
   {
     id: "estro",
@@ -53,6 +58,8 @@ export const products: Product[] = [
     status: "soon",
     line: "Vinyl record shop",
     text: "An online shop for new and used vinyl records, based in Malaysia and shipping across Southeast Asia.",
+    link: "See Estro",
+    page: "/estro",
   },
   {
     id: "third-app",
@@ -70,18 +77,28 @@ export const nav = {
   menuLive: "Live now",
   menuNext: "On the way",
   links: [
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact-form" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact-form" },
   ],
   theme: { label: "Colour theme", system: "System", light: "Light", dark: "Dark" },
 };
 
+// The home page is about Metro's itself; each product has its own page (src/pages/<id>.astro).
 export const hero = {
+  pill: "Founded in 2026",
+  pillMuted: "An ICT company",
+  h1: "We design, build and run our own apps",
+  lead: "Metro's is an ICT company founded in 2026. We make apps of our own, one problem at a time, and build web apps, mobile apps and digital tools for clients.",
+  primary: "See our products",
   secondary: "Get in touch",
+  windowLabel: "The Metro's logo, drawn by hand, on a painted green landscape",
 };
 
 export const productsSection = {
-  h2: "Products from Metro's",
+  title: "Products from Metro's: anana, Estro and what comes next",
+  description: "Every app Metro's makes: anana, online wedding invitations, live now; Estro, an online vinyl record shop, coming soon; and a third idea in the works.",
+  h1: "Products from Metro's",
+  lead: "Each app solves one problem. anana is live, Estro is on the way, and a third idea is in the works.",
 };
 
 export const about = {
@@ -120,9 +137,9 @@ export const closing = {
   productsTitle: "Products",
   companyTitle: "Metro's",
   companyLinks: [
-    { label: "About", href: "#about" },
-    { label: "Products", href: "#products" },
-    { label: "Write to us", href: "#contact-form" },
+    { label: "About", href: "/#about" },
+    { label: "Products", href: "/products" },
+    { label: "Write to us", href: "/#contact-form" },
   ],
   copyright: "© 2026 Metro's",
 };

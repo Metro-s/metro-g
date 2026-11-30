@@ -2,11 +2,23 @@
 // newest live product (see src/showcase/index.ts). The sample wedding is anana's own example couple
 // (Adam and Hawa); the family contacts are made up for the picture.
 
+export const page = {
+  title: "anana by Metro's: online wedding invitations that open on your date",
+  description: "anana is Metro's first app: online wedding invitations in eight designs and three languages. They open on the date you choose and close by themselves, from RM5 for one day.",
+};
+
+// The closing statement on anana's page: <strong> marks the words that turn to the accent colour as you scroll.
+export const statement = {
+  label: "Why anana",
+  text: "Your guests get one link. It opens on the date you choose, shows the venue and the family to call, and <strong>closes by itself</strong> when the wedding is over.",
+};
+
 export const hero = {
   pill: "anana is live",
-  pillMuted: "See the invitation",
-  h1: "We make apps, starting with weddings",
-  lead: "Metro's is an ICT company founded in 2026. Our first app, anana, makes online wedding invitations that open on the date you choose, from RM5 for one day.",
+  pillMuted: "From RM5 for one day",
+  h1: "Wedding invitations that open on your date",
+  lead: "anana is Metro's first app. Pick one of eight designs, add your names, date, venue and photos, and share one link on WhatsApp or by QR code.",
+  secondary: "See what goes into it",
   windowLabel: "anana sharing Adam and Hawa's wedding invitation on WhatsApp",
 };
 
