@@ -1,43 +1,76 @@
 {
- "start": "2026-11-28T23:38:04.791Z",
- "round": 0,
+ "start": "2026-11-30T04:27:52.573Z",
+ "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-28T23:40:09.707Z",
+   "at": "2026-11-30T04:29:31.652Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T04:29:34.126Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T04:31:35.910Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 0,
+   "round": 1,
    "reused": false,
    "stopHookActive": false
   }
  ],
  "max": 3,
  "marker": {
-  "page": "dist/index.html",
+  "page": "dist/anana.html",
   "url": null,
   "root": "dist",
   "kind": "software",
-  "category": "apps from an ICT studio; first app anana, online wedding invitations",
+  "category": "online wedding invitations, an app by an ICT studio",
   "primary": "Try anana",
   "rounds": 3,
-  "start": "2026-11-28T23:38:04.791Z",
+  "start": "2026-11-30T04:27:52.573Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "4ea137eaf258ac02",
- "page": "dist/index.html",
+ "roundKey": "6c2f5404b10de1cf:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "512eca11297238a9",
+ "page": "dist/anana.html",
  "found": {
   "fails": [],
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#about > div.wrap.about > div > p.mo-wh__text \"Metro's is an ICT company that started i\"",
+    "where": "section#why > div.wrap > div > p.mo-wh__text \"Your guests get one link. It opens on th\"",
     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "div.grid > div.span-6.start-7 > p:nth-of-type(2) > a.link \"See what goes into it\"",
+    "msg": "\"See what goes into it\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
     "widths": [
      1440,
      390
@@ -56,10 +89,10 @@
     "from": "consistency"
    },
    {
-    "check": "copy-actions",
-    "where": "(the page)",
-    "msg": "the main action \"Try anana\" does not read word for word the same in the closing section",
-    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "check": "copy-headings",
+    "where": "h2#why-h \"Why anana\"",
+    "msg": "\"Why anana\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
     ],
@@ -73,46 +106,6 @@
     "widths": [
      1440,
      390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#contact-form / footer#contact",
-    "msg": "uneven space at the edge of a band: 157px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav-labels",
-    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Contact\"",
-    "msg": "\"Contact\" opens a section headed \"Write to Metro's\"",
-    "fix": "name each nav link after the heading of the section it opens",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav-current",
-    "where": "header.nav",
-    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
-    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "form-send",
-    "where": "div.wrap > div.grid.grid--top > div.span-6.start-7:nth-of-type(2) > form.form \"mailto:hello@metros.example\"",
-    "msg": "the form opens a mail to hello@metros.example: a stand-in until the client gives its form address; list it in the report",
-    "fix": "send the form to the client's address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report",
-    "widths": [
-     1440
     ],
     "from": "consistency"
    },
@@ -147,16 +140,6 @@
     "from": "consistency"
    },
    {
-    "check": "no-visual",
-    "where": "section#products \"Products from Metro's\"",
-    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "button-styles",
     "where": "div.wrap > div.hero-text > div.hero__c > a.pill \"anana is live\"",
     "msg": "on the phone 2 buttons run the full width of their column, but  \"anana is live\" is 96px of 342px: one action in two sizes",
@@ -177,10 +160,10 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#features / section#products",
-    "msg": "187px between these sections, +33% against the median 141px",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "stranded-action",
+    "where": "div.wrap > div > div.btn-row > a.btn.btn--primary \"Try anana\"",
+    "msg": "stands 241px down from the nearest text of its block (\"Why anana\") (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the button under or beside the text it belongs to",
     "widths": [
      390
     ],
@@ -189,12 +172,12 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 120,
+   "consistency": 99,
    "layout": 5
   }
  },
  "open": [],
  "waived": [],
- "warnCount": 15,
- "at": "2026-11-28T23:40:09.708Z"
+ "warnCount": 11,
+ "at": "2026-11-30T04:31:35.911Z"
 }
