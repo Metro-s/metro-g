@@ -1,4 +1,17 @@
 [
-  {"check": "split-pair", "target": "section#app-anana", "reason": "the words column starts with anana's logo picture, level with the top of the site picture; the check measures only from the first text line under the logo"},
-  {"check": "split-pair", "target": "section#app-estro", "reason": "the words column starts with estro's logo picture, level with the top of the site picture; the check measures only from the first text line under the logo"}
+  {
+    "check": "split-pair",
+    "target": "section#app-anana",
+    "reason": "the words column starts with anana's logo picture, level with the top of the site picture; the check measures only from the first text line under the logo"
+  },
+  {
+    "check": "split-pair",
+    "target": "section#app-estro",
+    "reason": "the words column starts with estro's logo picture, level with the top of the site picture; the check measures only from the first text line under the logo"
+  },
+  {
+    "check": "cta",
+    "target": "section#products",
+    "reason": "the owner asked to remove the hero button; each app below has its own See link, and the last section has a button"
+  }
 ]

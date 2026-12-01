@@ -324,3 +324,11 @@ footer.footer--statement { padding-top: var(--s-8); }
 .p-window .p-logos { flex-wrap: nowrap; }
 @media (max-width: 639px) { .p-window .p-logos { flex-wrap: wrap; } }
 @media (min-width: 1024px) { .grid.fill:has(> .p-site) { align-items: center; } .grid.fill:has(> .p-site) > .split-col { height: auto; } }
+/* each app's screen: the words and the site picture centred on the screen, side by side */
+@media (min-width: 1024px) {
+  main > section.p-app { display: flex; flex-direction: column; justify-content: center; }
+  .p-app .grid.fill { align-content: center; align-items: center; }
+}
+.panel.p-site { background: none; box-shadow: none; }
+.panel.p-site::before, .panel.p-site::after { content: none; }
+@media (max-width: 1023px) { .grid.fill > .p-site { flex: none; height: auto; min-height: 0; } }

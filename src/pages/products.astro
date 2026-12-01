@@ -8,7 +8,6 @@ const sites = {
   anana: { src: "assets/anana/home.webp", w: 1760, h: 1100, url: "anana.wedding-card-generator.workers.dev", label: "anana's home page: Your wedding invitation, beautifully online" },
   estro: { src: "assets/estro-home.webp", w: 1440, h: 900, url: "estro, design preview", label: "A preview of estro's home page, a record shop selling vinyl across Southeast Asia" },
 };
-const anana = products.find((p) => p.id === "anana")!;
 const third = products.find((p) => p.status === "idea");
 ---
 <Base title={productsSection.title} description={productsSection.description} path="products">
@@ -18,7 +17,6 @@ const third = products.find((p) => p.status === "idea");
         <div class="hero__c">
           <h1 id="products-h">{productsSection.h1}</h1>
           <p class="hero__lead">{productsSection.lead}</p>
-          <div class="btn-row"><a class="btn btn--primary" href={pageOf(anana)}>{anana.link}<Fragment set:html={arrow} /></a></div>
         </div>
         <div class="hero__window p-window" data-fx="painterly-landscape" data-fx-seed="3" role="img" aria-label="The logos of Metro's apps: anana, estro and a third app still locked">
           <ul class="ly-piece p-logos" aria-hidden="true">
@@ -34,7 +32,7 @@ const third = products.find((p) => p.status === "idea");
   {products.filter((p) => sites[p.id]).map((p) => {
     const site = sites[p.id];
     return (
-      <section class="section" id={`app-${p.id}`} style="--h: 1" aria-labelledby={`${p.id}-h`}>
+      <section class="section p-app" id={`app-${p.id}`} style="--h: 1" aria-labelledby={`${p.id}-h`}>
         <div class="wrap">
           <div class="grid fill">
             <div class="split-col span-5">
