@@ -19,7 +19,7 @@ export const hero = {
   h1: "Wedding invitations that open on your date",
   lead: "anana is Metro's first app. Pick one of eight designs, add your names, date, venue and photos, and share one link on WhatsApp or by QR code.",
   secondary: "See what goes into it",
-  windowLabel: "anana sharing Adam and Hawa's wedding invitation on WhatsApp",
+  windowLabel: "anana's real home page: Your wedding invitation, beautifully online",
 };
 
 export const sample = {
@@ -73,9 +73,26 @@ export const appFrame = {
   h2: "Pick a design, and your invitation opens like a card",
   text: "Choose one of eight designs, fill in the names, the date and the venue, and add up to seven photos. Guests open the link, tap Open invitation, and get directions or WhatsApp your family from the card.",
   link: "See what goes into it",
-  label: "anana's list of eight designs beside the invitation guests open",
+  label: "anana's real editor with its eight designs and live preview, beside a phone showing the opened invitation with the Get Directions button",
   directions: "Get directions",
   contactsTitle: "Family contacts",
+};
+
+// Real screenshots of the live app (taken from its public sample preview, Adam & Hawa), in public/assets/anana.
+export const shots = {
+  home: { src: "assets/anana/home.webp", w: 1760, h: 1100, alt: "anana's home page: Your wedding invitation, beautifully online, with three sample cards" },
+  editor: { src: "assets/anana/editor.webp", w: 1760, h: 1442, alt: "anana's editor, step 1 Couple and design, with the eight designs and a live preview of the card" },
+  details: { src: "assets/anana/details.webp", w: 780, h: 900, alt: "The opened invitation: date, time, venue and the Get Directions button" },
+  designs: { src: "assets/anana/designs.webp", w: 900, h: 767, alt: "The eight designs in anana's editor: Floral, Minimalist, Luxury, Traditional, Traditional Royal, Traditional Cream, Modern and Botanical" },
+  cards: [
+    { src: "assets/anana/card-en.webp", alt: "The Floral card in English: Wedding Reception, Open invitation" },
+    { src: "assets/anana/card-ms.webp", alt: "The Floral card in Malay: Majlis Perkahwinan, Buka jemputan" },
+    { src: "assets/anana/card-id.webp", alt: "The Floral card in Indonesian: Resepsi Pernikahan, Buka undangan" },
+  ],
+  pricing: { src: "assets/anana/pricing.webp", w: 1100, h: 440, alt: "anana's prices: RM5.00 for 1 day, RM15.00 for 30 days, up to 90 days" },
+  linkPreview: { src: "assets/anana/link-preview.webp", w: 1200, h: 630, alt: "The picture a shared anana link shows in WhatsApp, in the Floral design" },
+  thumb: { src: "assets/anana/card-thumb.webp", w: 420, h: 592, alt: "" },
+  url: "anana.wedding-card-generator.workers.dev",
 };
 
 export const features = {
@@ -95,7 +112,7 @@ export const features = {
     },
     {
       title: "Share the invitation on WhatsApp or by QR code",
-      text: "Send the link in a WhatsApp message, or print the QR code on paper cards for older relatives.",
+      text: "Send the link in a WhatsApp message and it shows a picture of your design, or print the QR code on paper cards for older relatives.",
     },
   ],
   designs: [

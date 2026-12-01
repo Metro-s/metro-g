@@ -1,11 +1,6 @@
 ---
-// anana's small picture, for its product card and the menu: a little invitation card.
-import { sample } from "./content";
+// anana's small picture, for its product card and the menu: the real Floral card front from the live app.
+import { shots } from "./content";
 const { corner = false } = Astro.props;
 ---
-<div class={corner ? "mini-inv at-corner" : "mini-inv mini-inv--card"} aria-hidden="true">
-  <p class="mini-inv__eyebrow">{sample.event}</p>
-  <p class="mini-inv__names">Adam <span>&amp;</span> Hawa</p>
-  <p class="mini-inv__date">{sample.dateShort}</p>
-  {!corner && <p class="mini-inv__venue">{sample.venue}</p>}
-</div>
+<img class={corner ? "real-thumb at-corner" : "real-thumb"} src={shots.thumb.src} alt="" width={shots.thumb.w} height={shots.thumb.h} loading="lazy">

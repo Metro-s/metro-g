@@ -1,18 +1,7 @@
 ---
-// anana's features: designs, languages, dates and sharing, each on a screen of its own.
-import { features } from "./content";
-// December 2026 starts on a Tuesday; the grid runs Monday to Sunday.
-const decDays = [
-  { d: 30, out: true }, ...Array.from({ length: 31 }, (_, i) => ({ d: i + 1, out: false })),
-  { d: 1, out: true }, { d: 2, out: true }, { d: 3, out: true },
-];
-const calStart = 1, calEnd = 14;
-const dayClass = (x: { d: number; out: boolean }) =>
-  x.out ? "ui-cal__d is-out"
-  : x.d === calStart ? "ui-cal__d is-start"
-  : x.d === calEnd ? "ui-cal__d is-end"
-  : x.d > calStart && x.d < calEnd ? (x.d === 12 ? "ui-cal__d is-in is-mark" : "ui-cal__d is-in")
-  : "ui-cal__d";
+// anana's features: designs, languages, dates and sharing, each shown with a real screenshot of the live app.
+import { features, shots } from "./content";
+const card = (i: number) => features.cards[i];
 ---
   <section class="section g2" id="features" aria-labelledby="features-h">
     <div class="wrap">
@@ -20,96 +9,37 @@ const dayClass = (x: { d: number; out: boolean }) =>
         <div class="section-head"><h2 id="features-h">{features.h2}</h2></div>
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>{features.cards[0].title}</h3>
-            <p>{features.cards[0].text}</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
-                <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                  <div class="ui-head">
-                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M2.5 6.5h11"/></svg>
-                    <div class="ui-title">Designs</div>
-                    <span class="ui-spacer"></span>
-                    <div class="ui-meta">1 of 8 chosen</div>
-                  </div>
-                  <ul class="ui-toggles__list">
-                    {features.designs.map((d) => (
-                      <li class="ui-tg">
-                        <span class="ui-tg__text"><span class="ui-tg__label">{d.name}</span><span class="ui-tg__sub">{d.sub}</span></span>
-                        <span class={d.on ? "ui-switch is-on" : "ui-switch"} aria-hidden="true"><i></i></span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div></div>
-            </div>
+            <h3>{card(0).title}</h3>
+            <p>{card(0).text}</p>
+            <div class="panel"><div class="stage real-stage">
+              <figure class="shot real-stage__fig" style="--w:min(460px, 88%)"><img src={shots.designs.src} alt={shots.designs.alt} width={shots.designs.w} height={shots.designs.h} loading="lazy"></figure>
+            </div></div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3>{features.cards[1].title}</h3>
-            <p>{features.cards[1].text}</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
-                <div class="ui ui-panel lang-panel" aria-hidden="true">
-                  <div class="ui-head"><div class="ui-title">Invitation language</div><span class="ui-spacer"></span><div class="ui-meta">Guests read</div></div>
-                  <ul class="lang-panel__list">
-                    {features.languages.map((l, i) => (
-                      <li class={i === 1 ? "is-on" : ""}><span class="lang-panel__code">{l.code}</span><span>{l.title}</span></li>
-                    ))}
-                  </ul>
-                </div>
-              </div></div>
-            </div>
+            <h3>{card(1).title}</h3>
+            <p>{card(1).text}</p>
+            <div class="panel"><div class="stage real-stage">
+              <div class="real-cards">
+                {shots.cards.map((c) => <img src={c.src} alt={c.alt} width="480" height="879" loading="lazy">)}
+              </div>
+            </div></div>
           </article>
         </div>
       </div>
       <div class="grid">
         <article class="card card--row card--open span-6">
-          <h3>{features.cards[2].title}</h3>
-          <p>{features.cards[2].text}</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:16px">
-              <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start={calStart} data-end={calEnd} data-month="Dec">
-                <div class="ui-cal__head">
-                  <div class="ui-cal__month">{features.calendar.month} <span>{features.calendar.year}</span></div>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>{features.calendar.range}</span>
-                  <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
-                  <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
-                </div>
-                <div class="ui-cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
-                <div class="ui-cal__days">
-                  {decDays.map((x) => x.out ? <span class={dayClass(x)}><b>{x.d}</b></span> : <span class={dayClass(x)} data-d={x.d}><b>{x.d}</b></span>)}
-                </div>
-                <div class="ui-cal__events">
-                  {features.calendar.events.map((e) => (
-                    <div class="ui-cal__ev" data-ev={e.day}>
-                      <span class="ui-cal__date"><b>{e.day}</b><i>Dec</i></span>
-                      <span class="ui-cal__evtext"><span class="ui-cal__evtitle">{e.title}</span><span class="ui-cal__evsub">{e.sub}</span></span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div></div>
-          </div>
+          <h3>{card(2).title}</h3>
+          <p>{card(2).text}</p>
+          <div class="panel"><div class="stage real-stage">
+            <figure class="shot real-stage__fig" style="--w:min(520px, 90%)"><img src={shots.pricing.src} alt={shots.pricing.alt} width={shots.pricing.w} height={shots.pricing.h} loading="lazy"></figure>
+          </div></div>
         </article>
         <article class="card card--row card--open span-6">
-          <h3>{features.cards[3].title}</h3>
-          <p>{features.cards[3].text}</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:48px;--ay-sm:16px" data-ui-loop>
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  {features.notes.map((n, i) => (
-                    <li class="ui-note">
-                      {i === 0
-                        ? <span class="ui-note__ico ui-note__ico--app"><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="18" height="18"></span>
-                        : <span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16">{i === 1 ? <><rect x="3" y="3" width="4" height="4"/><rect x="9" y="3" width="4" height="4"/><rect x="3" y="9" width="4" height="4"/><path d="M9.5 9.5h3v3h-3z"/></> : <path d="M6.5 9.5 9.5 6.5M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1"/>}</svg></span>}
-                      <span class="ui-note__text"><span class="ui-note__title">{n.title}<time>{n.time}</time></span><span class="ui-note__body">{n.body}</span></span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div></div>
-          </div>
+          <h3>{card(3).title}</h3>
+          <p>{card(3).text}</p>
+          <div class="panel"><div class="stage real-stage">
+            <figure class="shot real-stage__fig" style="--w:min(460px, 88%)"><img src={shots.linkPreview.src} alt={shots.linkPreview.alt} width={shots.linkPreview.w} height={shots.linkPreview.h} loading="lazy"></figure>
+          </div></div>
         </article>
       </div>
     </div>
