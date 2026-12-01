@@ -61,7 +61,6 @@ const third = products.find((p) => p.status === "idea");
           <p class="p-logo p-logo--third" aria-hidden="true"><span class="p-logo__soon"><Fragment set:html={lock} /></span></p>
           <h2 class="t-label" id="third-h">{productsSection.third.label} · {statusLabel[third.status]}</h2>
           <p class="mo-wh__text" set:html={productsSection.third.text}></p>
-          <div class="btn-row"><a class="btn btn--primary" href="/#contact-form">{productsSection.third.action}<Fragment set:html={arrow} /></a></div>
         </div>
       </div>
     </section>

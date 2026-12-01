@@ -100,7 +100,7 @@ export const productsSection = {
   h1: "Apps from Metro's, one problem each",
   lead: "anana, a wedding card generator, is live from RM5 for one day. estro, an online vinyl record shop, is on the way, and a third app is in the works.",
   heads: { anana: "anana, the wedding card generator", estro: "estro, the vinyl record shop" },
-  third: { label: "Metro's third app", text: "A third idea is in the works. <mark>We will name it</mark> when there is something to show.", action: "Write to Metro's" },
+  third: { label: "Metro's third app", text: "A third idea is in the works. <strong>We will name it</strong> when there is something to show." },
 };
 
 export const about = {

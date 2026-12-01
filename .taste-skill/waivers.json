@@ -13,5 +13,10 @@
     "check": "cta",
     "target": "section#products",
     "reason": "the owner asked to remove the hero button; each app below has its own See link, and the last section has a button"
+  },
+  {
+    "check": "cta",
+    "target": "section#app-third-app",
+    "reason": "the owner asked to remove the Write to Metro's button; the footer right under it carries the contact link"
   }
 ]
