@@ -3,13 +3,11 @@
 // Each page passes its own title, description and path, and puts its sections in the slot.
 // The kit (system.css, motion, moments, UI fragments) is served as plain files from public/assets.
 import { site, nav, products, statusLabel, closing, pageOf } from "../content/site";
-import { featured, showcases } from "../showcase";
 
 interface Props { title: string; description: string; path?: string }
 const { title, description, path = "" } = Astro.props;
 const url = site.url + path;
 const chev = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const Thumb = showcases[featured.id].Thumb;
 const live = products.filter((p) => p.status === "live");
 const next = products.filter((p) => p.status !== "live");
 const words = ["no", "one", "two", "three", "four", "five", "six"];
@@ -124,11 +122,6 @@ const closingLine = `${andList(live.map((p) => p.name))} ${live.length === 1 ? "
               <p class="t-label">{nav.menuNext}</p>
               {next.map((p) => <a href={pageOf(p)}>{p.name}<span>{statusLabel[p.status]}</span></a>)}
             </div>
-            <a class="menu-card span-3 start-10" href={pageOf(featured)}>
-              <div class="panel"><div class="stage stage--fade-br"><Thumb corner /></div></div>
-              <span class="t-card">{featured.name} is live</span>
-              <span class="t-small muted">{featured.line}</span>
-            </a>
           </div>
         </div>
       </div>
