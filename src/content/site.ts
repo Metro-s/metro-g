@@ -46,7 +46,7 @@ export const products: Product[] = [
     name: "anana",
     status: "live",
     line: "Wedding card generator",
-    text: "Online wedding invitations in eight designs and three languages, live now.",
+    text: "A wedding card generator with eight designs and three languages, live now.",
     url: ANANA_URL,
     action: "Try anana",
     link: "See anana",
@@ -96,7 +96,7 @@ export const hero = {
 
 export const productsSection = {
   title: "Products from Metro's: anana, estro and what comes next",
-  description: "Every app Metro's makes: anana, online wedding invitations, live now; estro, an online vinyl record shop, coming soon; and a third idea in the works.",
+  description: "Every app Metro's makes: anana, a wedding card generator, live now; estro, an online vinyl record shop, coming soon; and a third idea in the works.",
   h1: "Products from Metro's",
   lead: "Each app solves one problem. anana is live, estro is on the way, and a third idea is in the works.",
 };
