@@ -97,8 +97,10 @@ export const hero = {
 export const productsSection = {
   title: "Products from Metro's: anana, estro and what comes next",
   description: "Every app Metro's makes: anana, a wedding card generator, live now; estro, an online vinyl record shop, coming soon; and a third idea in the works.",
-  h1: "Products from Metro's",
-  lead: "Each app solves one problem. anana is live, estro is on the way, and a third idea is in the works.",
+  h1: "Apps from Metro's, one problem each",
+  lead: "anana, a wedding card generator, is live from RM5 for one day. estro, an online vinyl record shop, is on the way, and a third app is in the works.",
+  heads: { anana: "anana, the wedding card generator", estro: "estro, the vinyl record shop" },
+  third: { label: "Metro's third app", text: "A third idea is in the works. <mark>We will name it</mark> when there is something to show.", action: "Write to Metro's" },
 };
 
 export const about = {

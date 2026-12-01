@@ -1,44 +1,71 @@
 ---
-// Every Metro's product, each card leading to that product's own page.
+// Every Metro's product: the three logos on the first screen, then one screen per app with a picture of its site.
 import Base from "../layouts/Base.astro";
 import { products, statusLabel, productsSection, pageOf } from "../content/site";
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+const lock = `<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>`;
+const sites = {
+  anana: { src: "assets/anana/home.webp", w: 1760, h: 1100, url: "anana.wedding-card-generator.workers.dev", label: "anana's home page: Your wedding invitation, beautifully online" },
+  estro: { src: "assets/estro-home.webp", w: 1440, h: 900, url: "estro, design preview", label: "A preview of estro's home page, a record shop selling vinyl across Southeast Asia" },
+};
+const anana = products.find((p) => p.id === "anana")!;
+const third = products.find((p) => p.status === "idea");
 ---
 <Base title={productsSection.title} description={productsSection.description} path="products">
-  <section class="section" id="products" style="--h: 1" data-enter aria-labelledby="products-h">
+  <section class="hero hero--centred" id="products" data-enter aria-labelledby="products-h">
     <div class="wrap">
-      <div class="section-head section-head--split">
-        <h1 id="products-h">{productsSection.h1}</h1>
-        <p class="t-lead muted">{productsSection.lead}</p>
-      </div>
-      <div class="grid fill">
-        {products.map((p) => {
-          const inner = (
-            <>
-              <p class={p.status === "live" ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
-              <h2 class="t-card">{p.name}</h2>
-              <p>{p.text}</p>
-              <div class="p-logo" aria-hidden="true">
-                {p.id === "anana" ? (
-                  <span class="p-logo__anana">anana<span>.</span></span>
-                ) : p.id === "estro" ? (
-                  <>
-                    <img class="p-logo__img on-dark" src="assets/estro-logo-white.png" alt="" width="225" height="56">
-                    <img class="p-logo__img on-light" src="assets/estro-logo-black.png" alt="" width="225" height="56">
-                  </>
-                ) : (
-                  <span class="p-logo__soon"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
-                )}
-              </div>
-            </>
-          );
-          return p.page ? (
-            <a class="card card--row card--open card--link span-4" href={pageOf(p)}>{inner}<span class="link">{p.link}<Fragment set:html={arrow} /></span></a>
-          ) : (
-            <article class="card card--row card--open span-4">{inner}</article>
-          );
-        })}
+      <div class="hero-text">
+        <div class="hero__c">
+          <h1 id="products-h">{productsSection.h1}</h1>
+          <p class="hero__lead">{productsSection.lead}</p>
+          <div class="btn-row"><a class="btn btn--primary" href={pageOf(anana)}>{anana.link}<Fragment set:html={arrow} /></a></div>
+        </div>
+        <div class="hero__window p-window" data-fx="painterly-landscape" data-fx-seed="3" role="img" aria-label="The logos of Metro's apps: anana, estro and a third app still locked">
+          <ul class="ly-piece p-logos" aria-hidden="true">
+            <li class="p-logo"><img class="p-logo__img p-logo__img--anana" src="assets/anana-logo-ink.png" alt="" width="578" height="102"></li>
+            <li class="p-logo"><img class="p-logo__img" src="assets/estro-logo-black.png" alt="" width="225" height="56"></li>
+            <li class="p-logo"><span class="p-logo__soon"><Fragment set:html={lock} /></span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
+
+  {products.filter((p) => sites[p.id]).map((p) => {
+    const site = sites[p.id];
+    return (
+      <section class="section" id={`app-${p.id}`} style="--h: 1" aria-labelledby={`${p.id}-h`}>
+        <div class="wrap">
+          <div class="grid fill">
+            <div class="split-col span-5">
+              <div class="p-logo" aria-hidden="true">
+                {p.id === "anana" ? <><img class="p-logo__img p-logo__img--anana on-dark" src="assets/anana-logo-white.png" alt="" width="578" height="102"><img class="p-logo__img p-logo__img--anana on-light" src="assets/anana-logo-ink.png" alt="" width="578" height="102"></>
+                 : <><img class="p-logo__img on-dark" src="assets/estro-logo-white.png" alt="" width="225" height="56"><img class="p-logo__img on-light" src="assets/estro-logo-black.png" alt="" width="225" height="56"></>}
+              </div>
+              <p class={p.status === "live" ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
+              <h2 id={`${p.id}-h`}>{productsSection.heads[p.id]}</h2>
+              <p class="muted">{p.text}</p>
+              <p><a class="link" href={pageOf(p)}>{p.link}<Fragment set:html={arrow} /></a></p>
+            </div>
+            <div class="panel p-site span-7" role="img" aria-label={site.label}>
+              <figure class="shot p-shot" aria-hidden="true"><div class="shot__bar" aria-hidden="true"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url">{site.url}</span></div><img src={site.src} alt="" width={site.w} height={site.h} loading="lazy"></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  {third && (
+    <section class="section statement" id={`app-${third.id}`} style="--h: 1" data-moment="word-highlight" aria-labelledby="third-h">
+      <div class="wrap">
+        <div>
+          <p class="p-logo p-logo--third" aria-hidden="true"><span class="p-logo__soon"><Fragment set:html={lock} /></span></p>
+          <h2 class="t-label" id="third-h">{productsSection.third.label} · {statusLabel[third.status]}</h2>
+          <p class="mo-wh__text" set:html={productsSection.third.text}></p>
+          <div class="btn-row"><a class="btn btn--primary" href="/#contact-form">{productsSection.third.action}<Fragment set:html={arrow} /></a></div>
+        </div>
+      </div>
+    </section>
+  )}
 </Base>
