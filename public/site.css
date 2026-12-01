@@ -140,7 +140,6 @@
 .loop-pause:focus-visible, .theme-switch button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .at-rise.fit > .ui { max-width: 100%; min-width: 0; }
 #products .card > h3 { margin-top: 0; }
-#products .chip.chip--live { color: var(--p-bg); }
 .inv-mock__names { font-size: 36px; }
 @media (max-width: 1023px) {
   .d-win--dark .d-win__body { grid-template-columns: 1fr; } .hero .inbox { display: none; }
@@ -190,7 +189,7 @@
 @media (max-width: 1023px) { .inv-mock__names { font-size: 30px; } }
 @media (min-width: 1024px) { #contact-form > .wrap { display: grid; align-content: center; } }
 footer.footer--statement { padding-top: var(--s-8); }
-#products .card > .chip { flex: none; height: 28px; padding: 0 12px; font: 500 13px/1 var(--font-text); margin: 0; }
+#products .card > .chip { flex: none; height: 28px; padding: 0; font: 500 13px/1 var(--font-text); margin: 0; }
 .inv-mock__details { margin: 20px 0 24px; }
 @media (max-width: 639px) { .mini-inv--card .mini-inv__date { display: none; } .mini-inv--card { padding: 22px 28px; } .mini-inv--card .mini-inv__names { margin: 0; } }
 @media (max-width: 639px) { .inv-mock__details { margin: 10px 0 12px; } .inv-mock { padding-top: 20px; } }
@@ -282,3 +281,22 @@ footer.footer--statement { padding-top: var(--s-8); }
 .stage > .real-thumb:not(.at-corner) { position: absolute; left: 50%; top: 32px; margin: 0; transform: translateX(-50%); }
 .hero--centred .hero__window > .ly-piece.shot { bottom: 0; display: flex; flex-direction: column; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .hero--centred .hero__window > .ly-piece.shot > img { flex: 1 1 0; min-height: 0; object-fit: cover; object-position: top; }
+
+/* products page: each app's own logo, no panel behind it; status as plain words */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url("assets/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+#products .chip { background: none; border: 0; box-shadow: none; padding: 0; min-height: 0; color: var(--muted); }
+#products .chip.chip--live { color: var(--accent); background: none; }
+.p-logo { order: -1; display: flex; align-items: center; height: 96px; margin-bottom: var(--s-3, 16px); }
+.p-logo__anana { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 56px; line-height: 1; letter-spacing: 0.04em; color: var(--ink); }
+.p-logo__anana span { color: #a8834a; }
+.p-logo__img { height: 48px; width: auto; }
+.p-logo__soon svg { width: 40px; height: 40px; fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linecap: round; }
+.p-logo .on-light { display: none; }
+:root[data-theme="light"] .p-logo .on-light { display: block; }
+:root[data-theme="light"] .p-logo .on-dark { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .p-logo .on-light { display: block; }
+  :root:not([data-theme]) .p-logo .on-dark { display: none; }
+}
+/* anana page: room between the "Pick a design" heading and the editor picture */
+#latest .real-app { margin-top: var(--s-7, 64px); }

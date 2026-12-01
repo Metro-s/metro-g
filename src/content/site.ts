@@ -45,7 +45,7 @@ export const products: Product[] = [
     id: "anana",
     name: "anana",
     status: "live",
-    line: "Online wedding invitations",
+    line: "Wedding card generator",
     text: "Online wedding invitations in eight designs and three languages, live now.",
     url: ANANA_URL,
     action: "Try anana",
