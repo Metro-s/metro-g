@@ -236,7 +236,7 @@ footer.footer--statement { padding-top: var(--s-8); }
 .hero--centred .hero__window--brand > .brand-mark { top: 50%; left: 50%; width: min(520px, 64%); transform: translate(-50%, -50%); }
 .brand-mark img { display: block; width: 100%; height: auto; }
 @media (max-width: 639px) { .hero--centred .hero__window--brand > .brand-mark { top: 50%; left: 50%; width: 78%; transform: translate(-50%, -50%); } }
-/* Estro's hero: the seven countries and their currencies */
+/* estro's hero: the seven countries and their currencies */
 .hero--centred .hero__window > .estro-regions { width: min(440px, calc(100% - 48px)); }
 .estro-regions__list { grid-template-columns: 1fr 1fr; }
 .estro-regions__cur { margin-left: auto; font: 500 12px/1 var(--font-mono); }

@@ -1,23 +1,23 @@
-// Estro's page (src/pages/estro.astro). Estro is not open yet: every line says what the shop will do,
-// taken from the owner's Estro brief. When it opens, change the words to the present tense and add its link.
+// estro's page (src/pages/estro.astro). estro is not open yet: every line says what the shop will do,
+// taken from the owner's estro brief. When it opens, change the words to the present tense and add its link.
 
 export const page = {
-  title: "Estro by Metro's: an online vinyl record shop, coming soon",
-  description: "Estro is Metro's second app: an online shop for new and used vinyl records, based in Malaysia and selling across Southeast Asia. Coming soon.",
+  title: "estro by Metro's: an online vinyl record shop, coming soon",
+  description: "estro is Metro's second app: an online shop for new and used vinyl records, based in Malaysia and selling across Southeast Asia. Coming soon.",
 };
 
 export const hero = {
   pill: "Coming soon",
   pillMuted: "Metro's second app",
-  h1: "Estro, an online shop for vinyl records",
-  lead: "Estro will sell new and used records from Malaysia to customers across Southeast Asia. Every record is bought by hand, from crate digging, collectors and distributors.",
-  primary: "Ask about Estro",
+  h1: "estro, an online shop for vinyl records",
+  lead: "estro will sell new and used records from Malaysia to customers across Southeast Asia. Every record is bought by hand, from crate digging, collectors and distributors.",
+  primary: "Ask about estro",
   secondary: "See every product",
-  windowLabel: "The seven countries Estro will sell to, each with its own currency",
+  windowLabel: "The seven countries estro will sell to, each with its own currency",
 };
 
 export const regions = {
-  title: "Where Estro will sell",
+  title: "Where estro will sell",
   meta: "7 countries",
   list: [
     { code: "MY", name: "Malaysia", currency: "MYR" },
@@ -31,7 +31,7 @@ export const regions = {
 };
 
 export const features = {
-  h2: "What Estro will offer record buyers",
+  h2: "What estro will offer record buyers",
   cards: [
     {
       title: "Used records graded twice",
@@ -49,9 +49,9 @@ export const features = {
       panel: { title: "At checkout", meta: "By country", rows: [["MY", "FPX, GrabPay, Touch 'n Go, DuitNow QR"], ["SG", "PayNow, GrabPay"], ["TH", "PromptPay"], ["ID", "OVO, DANA, ShopeePay"], ["PH", "GCash, Maya"]] },
     },
     {
-      title: "Estro Points on every order",
+      title: "estro Points on every order",
       text: "Customers earn points on paid orders and take them off the price of the next one. Points last 12 months.",
-      panel: { title: "Estro Points", meta: "Earn and spend", rows: [["+", "A paid order"], ["+", "A new account"], ["+", "A friend's first order"], ["+", "A review of a record you bought"], ["−", "Money off at checkout"]] },
+      panel: { title: "estro Points", meta: "Earn and spend", rows: [["+", "A paid order"], ["+", "A new account"], ["+", "A friend's first order"], ["+", "A review of a record you bought"], ["−", "Money off at checkout"]] },
     },
   ],
 };

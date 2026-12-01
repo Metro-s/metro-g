@@ -54,11 +54,11 @@ export const products: Product[] = [
   },
   {
     id: "estro",
-    name: "Estro",
+    name: "estro",
     status: "soon",
     line: "Vinyl record shop",
     text: "An online shop for new and used vinyl records, based in Malaysia and shipping across Southeast Asia.",
-    link: "See Estro",
+    link: "See estro",
     page: "/estro",
   },
   {
@@ -95,10 +95,10 @@ export const hero = {
 };
 
 export const productsSection = {
-  title: "Products from Metro's: anana, Estro and what comes next",
-  description: "Every app Metro's makes: anana, online wedding invitations, live now; Estro, an online vinyl record shop, coming soon; and a third idea in the works.",
+  title: "Products from Metro's: anana, estro and what comes next",
+  description: "Every app Metro's makes: anana, online wedding invitations, live now; estro, an online vinyl record shop, coming soon; and a third idea in the works.",
   h1: "Products from Metro's",
-  lead: "Each app solves one problem. anana is live, Estro is on the way, and a third idea is in the works.",
+  lead: "Each app solves one problem. anana is live, estro is on the way, and a third idea is in the works.",
 };
 
 export const about = {
@@ -107,7 +107,7 @@ export const about = {
   statement:
     "Metro's is an ICT company that started in 2026. We design, build and run our own apps. We began with the day families plan for a year, and anana is <strong>the first</strong> of several.",
   work: [
-    { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, and Estro is next." },
+    { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, and estro is next." },
     { icon: "client", title: "Apps for clients", text: "We also build for clients: web apps, mobile apps and digital tools." },
     { icon: "run", title: "Running the apps we launch", text: "We run what we launch: hosting, fixes and updates." },
   ],
