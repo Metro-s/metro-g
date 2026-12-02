@@ -1,63 +1,108 @@
 {
- "start": "2026-11-30T04:27:52.573Z",
- "round": 1,
+ "start": "2026-12-01T15:40:39.812Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-30T04:29:31.652Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 3,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-30T04:29:34.126Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 3,
-   "round": 1,
-   "reused": true,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-30T04:31:35.910Z",
+   "at": "2026-12-01T15:42:30.403Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 1,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   }
  ],
  "max": 3,
  "marker": {
-  "page": "dist/anana.html",
+  "page": "dist/products.html",
   "url": null,
   "root": "dist",
   "kind": "software",
-  "category": "online wedding invitations, an app by an ICT studio",
-  "primary": "Try anana",
+  "category": "apps by an ICT studio",
+  "primary": "See anana",
   "rounds": 3,
-  "start": "2026-11-30T04:27:52.573Z",
+  "start": "2026-12-01T15:40:39.812Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "6c2f5404b10de1cf:da39a3ee",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "512eca11297238a9",
- "page": "dist/anana.html",
+ "fp": "0a2c88a127d0009b",
+ "page": "dist/products.html",
  "found": {
-  "fails": [],
+  "fails": [
+   {
+    "check": "cta",
+    "where": "section#products",
+    "msg": "the hero has no button (the nav's does not count)",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "section#products"
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "section#app-third-app \"Metro's third app · Something new is bre\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "section#app-third-app \"Metro's third app · Something new is bre\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#app-estro > div.wrap > div.grid.fill \"Coming soon estro, the vinyl record shop\"",
+    "msg": "the two columns of the split start 148px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#app-estro > div.wrap > div.grid.fill \"Coming soon estro, the vinyl record shop\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#app-anana > div.wrap > div.grid.fill \"Live anana, the wedding card generator A\"",
+    "msg": "the two columns of the split start 145px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#app-anana > div.wrap > div.grid.fill \"Live anana, the wedding card generator A\""
+    ]
+   }
+  ],
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#why > div.wrap > div > p.mo-wh__text \"Your guests get one link. It opens on th\"",
+    "where": "section#app-third-app > div.wrap > div > p.mo-wh__text \"A third idea is in the works. We will na\"",
     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -67,31 +112,9 @@
     "from": "consistency"
    },
    {
-    "check": "same-action",
-    "where": "div.grid > div.span-6.start-7 > p:nth-of-type(2) > a.link \"See what goes into it\"",
-    "msg": "\"See what goes into it\" is a button in one place and a text link in another: one action in two looks",
-    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "cta",
-    "where": "section#features \"What goes into an anana invitation\"",
-    "msg": "a section over 1.5 screens long with no link or button in it",
-    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "copy-headings",
-    "where": "h2#why-h \"Why anana\"",
-    "msg": "\"Why anana\" names no product, part, place or section (the one brand line a page may have)",
+    "where": "h2#anana-h \"anana, the wedding card generator\"",
+    "msg": "\"anana, the wedding card generator\" names no product, part, place or section (the one brand line a page may have)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
@@ -99,13 +122,42 @@
     "from": "consistency"
    },
    {
-    "check": "text-contrast",
-    "where": "div.app__pane.app__pane--open > article.inv-mock > p.inv-mock__names > span \"&\"",
-    "msg": "1 line of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"&\" in #8a8a8a on #ffffff at 3.45:1",
-    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"See anana\" does not read word for word the same in the nav or hero and the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
     "widths": [
-     1440,
-     390
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#app-anana / section#app-estro",
+    "msg": "499px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#app-anana \"Live anana, the wedding card generator A\"",
+    "msg": "the content fills 54.9% of the section's height (494 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#app-estro \"Coming soon estro, the vinyl record shop\"",
+    "msg": "the content fills 54.9% of the section's height (494 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
     ],
     "from": "consistency"
    },
@@ -120,50 +172,20 @@
     "from": "consistency"
    },
    {
-    "check": "cut-text",
-    "where": "div.ui.ui-panel > ul.lang-panel__list > li:nth-of-type(2) > span.lang-panel__code \"MS\"",
-    "msg": "cut 3px at the bottom by the overflow of div.group > div.grid > article.card.card--row:nth-of-type(2) > div.panel: a fragment run out through its panel's edge (and 1 more like it: \"Majlis Perkahwinan\")",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "check": "section-gaps",
+    "where": "section#products / section#app-anana",
+    "msg": "120px between these sections, -28% against the median 168px",
+    "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "cut-text",
-    "where": "div.ui.ui-panel > div.ui-cal__days > span.ui-cal__d:nth-of-type(22) > b \"21\"",
-    "msg": "cut 9px at the bottom by the overflow of div.wrap > div.grid > article.card.card--row:nth-of-type(1) > div.panel: a fragment run out through its panel's edge (and 6 more like it: \"22\", \"23\", \"24\", \"25\", ...)",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "button-styles",
-    "where": "div.wrap > div.hero-text > div.hero__c > a.pill \"anana is live\"",
-    "msg": "on the phone 2 buttons run the full width of their column, but  \"anana is live\" is 96px of 342px: one action in two sizes",
-    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "busy-ground",
-    "where": "div.ui-cal__events > div.ui-cal__ev:nth-of-type(2) > span.ui-cal__evtext > span.ui-cal__evsub \"11:00 at Dewan Seri Kenanga\"",
-    "msg": "text over a busy part of a effect (its luminance varies by 0.14 under the words)",
-    "fix": "move the text to a calm part of the picture, or put it on a panel",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "stranded-action",
-    "where": "div.wrap > div > div.btn-row > a.btn.btn--primary \"Try anana\"",
-    "msg": "stands 241px down from the nearest text of its block (\"Why anana\") (inside a held section or scroll scene, whose motion --quick does not check)",
-    "fix": "put the button under or beside the text it belongs to",
+    "check": "section-gaps",
+    "where": "section#app-anana / section#app-estro",
+    "msg": "215px between these sections, +28% against the median 168px",
+    "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
     ],
@@ -172,12 +194,83 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 99,
-   "layout": 5
+   "consistency": 104,
+   "layout": 7
   }
  },
  "open": [],
- "waived": [],
- "warnCount": 11,
- "at": "2026-11-30T04:31:35.911Z"
+ "waived": [
+  {
+   "check": "cta",
+   "where": "section#products",
+   "msg": "the hero has no button (the nav's does not count)",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "section#products"
+   ],
+   "reason": "the owner asked to remove the hero button; each app below has its own See link, and the last section has a button"
+  },
+  {
+   "check": "cta",
+   "where": "section#app-third-app \"Metro's third app · Something new is bre\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "section#app-third-app \"Metro's third app · Something new is bre\""
+   ],
+   "reason": "the owner asked to remove the Write to Metro's button; the footer right under it carries the contact link"
+  },
+  {
+   "check": "split-pair",
+   "where": "section#app-estro > div.wrap > div.grid.fill \"Coming soon estro, the vinyl record shop\"",
+   "msg": "the two columns of the split start 148px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#app-estro > div.wrap > div.grid.fill \"Coming soon estro, the vinyl record shop\""
+   ],
+   "reason": "the words column starts with estro's logo picture, level with the top of the site picture; the check measures only from the first text line under the logo"
+  },
+  {
+   "check": "split-pair",
+   "where": "section#app-anana > div.wrap > div.grid.fill \"Live anana, the wedding card generator A\"",
+   "msg": "the two columns of the split start 145px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#app-anana > div.wrap > div.grid.fill \"Live anana, the wedding card generator A\""
+   ],
+   "reason": "the words column starts with anana's logo picture, level with the top of the site picture; the check measures only from the first text line under the logo"
+  }
+ ],
+ "warnCount": 9,
+ "at": "2026-12-01T15:42:30.403Z"
 }

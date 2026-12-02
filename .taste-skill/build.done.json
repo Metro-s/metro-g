@@ -1,11 +1,11 @@
 {
- "page": "dist/anana.html",
+ "page": "dist/products.html",
  "url": null,
  "root": "dist",
  "kind": "software",
- "category": "online wedding invitations, an app by an ICT studio",
- "primary": "Try anana",
+ "category": "apps by an ICT studio",
+ "primary": "See anana",
  "rounds": 3,
- "start": "2026-11-30T04:27:52.573Z",
+ "start": "2026-12-01T15:40:39.812Z",
  "by": "gate.mjs --start"
 }
