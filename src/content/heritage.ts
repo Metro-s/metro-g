@@ -17,7 +17,7 @@ export const hero = {
   primary: "Build one like this",
   secondary: "See what's inside",
   url: "heritageclo · home page",
-  windowLabel: "Heritage.Clo's home page: Shirts, and shirts made to your design, with a linen shirt on a hanger",
+  windowLabel: "Heritage.Clo's home page: Shirts, and shirts made to your design, over a full-screen photo",
 };
 
 // The three things a business gets, at a glance.
@@ -39,9 +39,9 @@ export const website = {
   features: [
     {
       title: "A home page that sells",
-      text: "Large photos of the latest pieces turn at the top, with the price and a Shop now button, then new arrivals, best sellers and news.",
-      gain: "First-time visitors see your best pieces right away, and you change them yourself from the ERP.",
-      shot: "home", alt: "Heritage.Clo's home page with a large photo of a linen shirt and a Shop now button",
+      text: "The logo draws itself and flies into place, then full-screen photos change behind the headline and a Shop now button, followed by new arrivals, best sellers and news.",
+      gain: "First-time visitors meet your brand at its best, and you upload the photos yourself from the ERP.",
+      shot: "home", alt: "Heritage.Clo's home page: a full-screen photo behind the headline and a Shop now button",
     },
     {
       title: "A shop that's easy to search",
@@ -144,7 +144,7 @@ export const erp = {
       title: "Website editing, no code",
       text: "Change the home page's sections and photos, edit pages, post news, and set the logo, colours and fonts. Preview first, then publish.",
       gain: "Your website stays fresh, and you never wait on a developer to change a sentence.",
-      shot: "erp-homepage", alt: "The home page editor: the page's sections in order, each with Visible and Edit, and a Publish button",
+      shot: "erp-homepage", alt: "The home page editor with the hero open: three slideshow photos, each with a description, arrows to reorder and Remove, and Choose files to add more",
     },
     {
       title: "Team and permissions",
