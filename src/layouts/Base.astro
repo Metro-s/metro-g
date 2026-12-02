@@ -2,17 +2,24 @@
 // The frame every page shares: the head, the nav with its Products menu, the closing and the footer.
 // Each page passes its own title, description and path, and puts its sections in the slot.
 // The kit (system.css, motion, moments, UI fragments) is served as plain files from public/assets.
-import { site, nav, products, statusLabel, closing, pageOf } from "../content/site";
+import { site, nav, products, statusLabel, closing, pageOf, isReady } from "../content/site";
 
 interface Props { title: string; description: string; path?: string }
 const { title, description, path = "" } = Astro.props;
 const url = site.url + path;
 const chev = `<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ready = products.filter(isReady);
 const live = products.filter((p) => p.status === "live");
-const next = products.filter((p) => p.status !== "live");
-const words = ["no", "one", "two", "three", "four", "five", "six"];
+const delivered = products.filter((p) => p.status === "delivered");
+const next = products.filter((p) => !isReady(p));
 const andList = (a: string[]) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-const closingLine = `${andList(live.map((p) => p.name))} ${live.length === 1 ? "is" : "are"} live${next.length ? `, and ${words[next.length] ?? next.length} more ${next.length === 1 ? "is" : "are"} on the way` : ""}.`;
+const is = (a: unknown[]) => (a.length === 1 ? "is" : "are");
+const closingParts = [
+  live.length && `${andList(live.map((p) => p.name))} ${is(live)} live`,
+  delivered.length && `${andList(delivered.map((p) => p.name))} ${is(delivered)} built with ${delivered.length === 1 ? "a partner" : "partners"}`,
+  next.length && `${andList(next.map((p) => p.name))} ${is(next)} on the way`,
+].filter(Boolean) as string[];
+const closingLine = andList(closingParts) + ".";
 ---
 <!doctype html>
 <!-- type: software (a studio selling its own software: Metro's, first product anana)
@@ -116,7 +123,7 @@ const closingLine = `${andList(live.map((p) => p.name))} ${live.length === 1 ? "
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">{nav.menuLive}</p>
-              {live.map((p) => <a href={pageOf(p)}>{p.name}<span>{p.line}</span></a>)}
+              {ready.map((p) => <a href={pageOf(p)}>{p.name}<span>{p.line}</span></a>)}
             </div>
             <div class="menu-col span-3">
               <p class="t-label">{nav.menuNext}</p>

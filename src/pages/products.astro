@@ -1,14 +1,22 @@
 ---
-// Every Metro's product: the three logos on the first screen, then one screen per app with a picture of its site.
+// Every Metro's product: their logos on the first screen, then one screen per app with a picture of its site.
 import Base from "../layouts/Base.astro";
-import { products, statusLabel, productsSection, pageOf } from "../content/site";
+import { products, statusLabel, productsSection, pageOf, isReady } from "../content/site";
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 const lock = `<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>`;
-const sites = {
+const sites: Record<string, { src: string; w: number; h: number; url: string; label: string }> = {
   anana: { src: "assets/anana/home.webp", w: 1760, h: 1100, url: "anana.wedding-card-generator.workers.dev", label: "anana's home page: Your wedding invitation, beautifully online" },
+  "heritage-clo": { src: "assets/heritage/home.webp", w: 1440, h: 900, url: "heritageclo · home page", label: "Heritage.Clo's home page: Shirts, and shirts made to your design, with a linen shirt on a hanger" },
   estro: { src: "assets/estro-home.webp", w: 1440, h: 900, url: "estro, design preview", label: "A preview of estro's home page, a record shop selling vinyl across Southeast Asia" },
 };
 const third = products.find((p) => p.status === "idea");
+// Each app's logo: one file for light backgrounds (ink) and one for dark (white), with its size and class.
+const logos: Record<string, { ink: string; white: string; w: number; h: number; cls: string }> = {
+  anana: { ink: "assets/anana-logo-ink.png", white: "assets/anana-logo-white.png", w: 578, h: 102, cls: "p-logo__img--anana" },
+  "heritage-clo": { ink: "assets/heritage/logo-ink.png", white: "assets/heritage/logo-white.png", w: 796, h: 215, cls: "p-logo__img--heritage" },
+  estro: { ink: "assets/estro-logo-black.png", white: "assets/estro-logo-white.png", w: 225, h: 56, cls: "" },
+};
+const logoNames = products.filter((p) => logos[p.id]).map((p) => p.name);
 ---
 <Base title={productsSection.title} description={productsSection.description} path="products">
   <section class="hero hero--centred" id="products" data-enter aria-labelledby="products-h">
@@ -18,11 +26,10 @@ const third = products.find((p) => p.status === "idea");
           <h1 id="products-h">{productsSection.h1}</h1>
           <p class="hero__lead">{productsSection.lead}</p>
         </div>
-        <div class="hero__window p-window" data-fx="painterly-landscape" data-fx-seed="3" role="img" aria-label="The logos of Metro's apps: anana, estro and a third app still locked">
+        <div class="hero__window p-window" data-fx="painterly-landscape" data-fx-seed="3" role="img" aria-label={`The logos of Metro's apps: ${logoNames.join(", ")}${third ? " and a third app still locked" : ""}`}>
           <ul class="ly-piece p-logos" aria-hidden="true">
-            <li class="p-logo"><img class="p-logo__img p-logo__img--anana" src="assets/anana-logo-ink.png" alt="" width="578" height="102"></li>
-            <li class="p-logo"><img class="p-logo__img" src="assets/estro-logo-black.png" alt="" width="225" height="56"></li>
-            <li class="p-logo"><span class="p-logo__soon"><Fragment set:html={lock} /></span></li>
+            {products.filter((p) => logos[p.id]).map((p) => { const l = logos[p.id]; return <li class="p-logo"><img class={`p-logo__img ${l.cls}`} src={l.ink} alt="" width={l.w} height={l.h}></li>; })}
+            {third && <li class="p-logo"><span class="p-logo__soon"><Fragment set:html={lock} /></span></li>}
           </ul>
         </div>
       </div>
@@ -37,10 +44,9 @@ const third = products.find((p) => p.status === "idea");
           <div class="grid fill">
             <div class="split-col span-5">
               <div class="p-logo" aria-hidden="true">
-                {p.id === "anana" ? <><img class="p-logo__img p-logo__img--anana on-dark" src="assets/anana-logo-white.png" alt="" width="578" height="102"><img class="p-logo__img p-logo__img--anana on-light" src="assets/anana-logo-ink.png" alt="" width="578" height="102"></>
-                 : <><img class="p-logo__img on-dark" src="assets/estro-logo-white.png" alt="" width="225" height="56"><img class="p-logo__img on-light" src="assets/estro-logo-black.png" alt="" width="225" height="56"></>}
+                {logos[p.id] && (() => { const l = logos[p.id]; return <><img class={`p-logo__img ${l.cls} on-dark`} src={l.white} alt="" width={l.w} height={l.h}><img class={`p-logo__img ${l.cls} on-light`} src={l.ink} alt="" width={l.w} height={l.h}></>; })()}
               </div>
-              <p class={p.status === "live" ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
+              <p class={isReady(p) ? "chip chip--live" : "chip"}>{statusLabel[p.status]}</p>
               <h2 id={`${p.id}-h`}>{productsSection.heads[p.id]}</h2>
               <p class="muted">{p.text}</p>
               <p><a class="link" href={pageOf(p)}>{p.link}<Fragment set:html={arrow} /></a></p>

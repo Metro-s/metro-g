@@ -332,3 +332,16 @@ footer.footer--statement { padding-top: var(--s-8); }
 .panel.p-site { background: none; box-shadow: none; }
 .panel.p-site::before, .panel.p-site::after { content: none; }
 @media (max-width: 1023px) { .grid.fill > .p-site { flex: none; height: auto; min-height: 0; } }
+
+/* ---- Heritage.Clo page: what each feature does, then what the business gets from it ---- */
+.hc-gain { display: grid; gap: 2px; margin: var(--s-3, 12px) 0 0; padding-left: var(--s-4, 16px); border-left: 2px solid var(--accent); font-size: 15px; line-height: 22px; color: var(--ink); max-width: 46ch; }
+.hc-gain__k { font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: var(--accent); }
+.hc-feat > .panel { --p-h: 200px; margin-top: var(--s-5, 24px); }
+/* the screenshot runs off the panel's foot, as the kit's panels do */
+.hc-shot { position: absolute; top: 32px; left: 50%; width: min(600px, 88%); transform: translateX(-50%); }
+.hc-shot--phone { width: min(220px, 44%); border-width: 6px; }
+@media (max-width: 639px) { .hc-part .card--open > .panel { --p-h: 200px; } .hc-shot { top: 20px; } }
+/* products page: Heritage.Clo's logo is a wide wordmark with a tagline, so it sits a little taller */
+.p-logo__img--heritage { height: 44px; }
+.split-col .p-logo__img--heritage { height: 40px; }
+.p-window .p-logo__img--heritage { height: clamp(44px, 5vw, 72px); }
