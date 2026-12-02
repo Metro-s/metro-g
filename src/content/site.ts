@@ -18,7 +18,8 @@ export const site = {
 };
 
 // ---- Every product, newest launch first.
-// status: "live" (out now), "soon" (in development) or "idea" (not named yet).
+// status: "live" (out now), "delivered" (a partner project we built and handed over), "soon" (in development)
+// or "idea" (not named yet).
 // When a product launches:
 //   1. set its status to "live", give it a url, and move it to the top of this list;
 //   2. make its showcase: copy the folder src/showcase/anana to src/showcase/<its id> and change the words
@@ -28,7 +29,7 @@ export const site = {
 export type Product = {
   id: string;
   name: string;
-  status: "live" | "soon" | "idea";
+  status: "live" | "delivered" | "soon" | "idea";
   line: string; // a few words, for the menu
   text: string; // a sentence, for the product cards
   url?: string;
@@ -53,6 +54,15 @@ export const products: Product[] = [
     page: "/anana",
   },
   {
+    id: "heritage-clo",
+    name: "Heritage.Clo",
+    status: "delivered",
+    line: "Clothing shop and ERP",
+    text: "An online clothing shop with a custom shirt designer, and a private ERP where the team runs orders, stock and the website, built together with the brand.",
+    link: "See what's inside",
+    page: "/heritage-clo",
+  },
+  {
     id: "estro",
     name: "estro",
     status: "soon",
@@ -61,20 +71,16 @@ export const products: Product[] = [
     link: "See estro",
     page: "/estro",
   },
-  {
-    id: "third-app",
-    name: "Metro's third app",
-    status: "idea",
-    line: "Something new is brewing",
-    text: "A third idea is in the works. We will name it when there is something to show.",
-  },
 ];
 
-export const statusLabel = { live: "Live", soon: "Coming soon", idea: "Something new is brewing" };
+export const statusLabel = { live: "Live", delivered: "Partner project", soon: "Coming soon", idea: "Something new is brewing" };
+
+// Products people can see working today: our own live apps and the partner projects we have delivered.
+export const isReady = (p: Product) => p.status === "live" || p.status === "delivered";
 
 export const nav = {
   products: "Products",
-  menuLive: "Live now",
+  menuLive: "Ready now",
   menuNext: "On the way",
   links: [
     { label: "About", href: "/#about" },
@@ -95,11 +101,11 @@ export const hero = {
 };
 
 export const productsSection = {
-  title: "Products from Metro's: anana, estro and what comes next",
-  description: "Every app Metro's makes: anana, a wedding card generator, live now; estro, an online vinyl record shop, coming soon; and a third idea in the works.",
+  title: "Products from Metro's: anana, Heritage.Clo and estro",
+  description: "Every app Metro's makes: anana, a wedding card generator, live now; Heritage.Clo, a clothing shop with its own ERP, built with a partner; and estro, an online vinyl record shop, coming soon.",
   h1: "Apps from Metro's, one problem each",
-  lead: "anana, a wedding card generator, is live from RM5 for one day. estro, an online vinyl record shop, is on the way, and a third app is in the works.",
-  heads: { anana: "anana, the wedding card generator", estro: "estro, the vinyl record shop" },
+  lead: "anana, a wedding card generator, is live from RM5 for one day. Heritage.Clo, a clothing shop with its own ERP, is our first partner project. estro, an online vinyl record shop, is on the way.",
+  heads: { anana: "anana, the wedding card generator", "heritage-clo": "Heritage.Clo, the clothing shop and ERP", estro: "estro, the vinyl record shop" } as Record<string, string>,
   third: { label: "Metro's third app", text: "A third idea is in the works. <strong>We will name it</strong> when there is something to show." },
 };
 
@@ -110,7 +116,7 @@ export const about = {
     "Metro's is an ICT company that started in 2026. We design, build and run our own apps. We began with the day families plan for a year, and anana is <strong>the first</strong> of several.",
   work: [
     { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, and estro is next." },
-    { icon: "client", title: "Apps for clients", text: "We also build for clients: web apps, mobile apps and digital tools." },
+    { icon: "client", title: "Apps for clients", text: "We also build for clients and partners: web apps, mobile apps and digital tools. Heritage.Clo, a clothing shop with its own ERP, was our first." },
     { icon: "run", title: "Running the apps we launch", text: "We run what we launch: hosting, fixes and updates." },
   ],
 };
