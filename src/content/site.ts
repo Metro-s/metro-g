@@ -11,9 +11,9 @@ export const FORM_ENDPOINT = "";
 
 export const site = {
   name: "Metro's",
-  title: "Metro's: an ICT company that designs, builds and runs its own apps",
+  title: "Metro's: an ICT company that designs, builds and runs apps, for itself and its partners",
   description:
-    "Metro's is an ICT company founded in 2026. We design, build and run our own apps, and build web apps, mobile apps and digital tools for clients.",
+    "Metro's is an ICT company founded in 2026. We make our own apps, such as anana, a wedding card generator, and build for partners, such as Heritage.Clo, an online clothing shop with its own ERP.",
   url: "https://metro-s.github.io/",
 };
 
@@ -93,8 +93,8 @@ export const nav = {
 export const hero = {
   pill: "Founded in 2026",
   pillMuted: "An ICT company",
-  h1: "We design, build and run our own apps",
-  lead: "Metro's is an ICT company founded in 2026. We make apps of our own, one problem at a time, and build web apps, mobile apps and digital tools for clients.",
+  h1: "We design, build and run apps",
+  lead: "Metro's is an ICT company founded in 2026. anana, our wedding card generator, is live. Heritage.Clo, an online clothing shop with its own ERP, is our first partner project. estro, a vinyl record shop, is on the way.",
   primary: "See our products",
   secondary: "Get in touch",
   windowLabel: "The Metro's logo, drawn by hand, on a painted green landscape",
@@ -113,7 +113,7 @@ export const about = {
   label: "About Metro's",
   // <strong> marks the words that turn to the accent colour as you scroll.
   statement:
-    "Metro's is an ICT company that started in 2026. We design, build and run our own apps. We began with the day families plan for a year, and anana is <strong>the first</strong> of several.",
+    "Metro's is an ICT company that started in 2026. We design, build and run apps, our own and our partners'. anana came first, Heritage.Clo was <strong>our first partner project</strong>, and estro is next.",
   work: [
     { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, and estro is next." },
     { icon: "client", title: "Apps for clients", text: "We also build for clients and partners: web apps, mobile apps and digital tools. Heritage.Clo, a clothing shop with its own ERP, was our first." },
@@ -141,7 +141,7 @@ export const contact = {
 
 export const closing = {
   h2: "Apps from Metro's",
-  lede: "An ICT company building its own apps.",
+  lede: "An ICT company building apps, our own and our partners'.",
   productsTitle: "Products",
   companyTitle: "Metro's",
   companyLinks: [
