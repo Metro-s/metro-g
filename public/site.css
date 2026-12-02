@@ -333,14 +333,27 @@ footer.footer--statement { padding-top: var(--s-8); }
 .panel.p-site::before, .panel.p-site::after { content: none; }
 @media (max-width: 1023px) { .grid.fill > .p-site { flex: none; height: auto; min-height: 0; } }
 
-/* ---- Heritage.Clo page: what each feature does, then what the business gets from it ---- */
+/* ---- Heritage.Clo page ----
+   Its sections are as tall as their content, with one even gap between them (the kit's sections are a
+   screen tall each, which left big empty grounds here). Each screenshot sits whole in a frame that fits it. */
+main > section.section.hc-flow { height: auto; min-height: 0; padding: 112px 0; }
+main > section.section.hc-flow > .wrap { height: auto; }
+main > section.section.hc-flow + section.section.hc-flow { padding-top: 0; }
+.hc-rows { display: grid; row-gap: 88px; }
+.hc-feat { display: flex; flex-direction: column; }
 .hc-gain { display: grid; gap: 2px; margin: var(--s-3, 12px) 0 0; padding-left: var(--s-4, 16px); border-left: 2px solid var(--accent); font-size: 15px; line-height: 22px; color: var(--ink); max-width: 46ch; }
 .hc-gain__k { font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: var(--accent); }
-.hc-feat > .panel { --p-h: 200px; margin-top: var(--s-5, 24px); }
-/* the screenshot runs off the panel's foot, as the kit's panels do */
-.hc-shot { position: absolute; top: 32px; left: 50%; width: min(600px, 88%); transform: translateX(-50%); }
-.hc-shot--phone { width: min(220px, 44%); border-width: 6px; }
-@media (max-width: 639px) { .hc-part .card--open > .panel { --p-h: 200px; } .hc-shot { top: 20px; } }
+.card.card--open > .panel.hc-panel { --p-h: 0px; min-height: 0; flex: none; margin: var(--s-5, 24px) 0 0; padding: 28px; border-radius: var(--r-lg, 16px); display: grid; place-items: center; }
+.hc-shot { width: 100%; }
+/* a phone screenshot (390x844) as tall as a desktop one beside it (1440x900): 0.625 x 390 / 844 = 28.9% of the width */
+.hc-shot--phone { width: 28.9%; min-width: 120px; border-width: 5px; border-radius: 22px; }
+@media (min-width: 1024px) { .hc-rows > .grid { align-items: start; } }
+@media (max-width: 1023px) { main > section.section.hc-flow { padding: 80px 0; } .hc-rows { row-gap: 64px; } }
+@media (max-width: 639px) {
+  main > section.section.hc-flow { padding: 64px 0; }
+  .hc-rows, .hc-rows > .grid { row-gap: 48px; }
+  .card.card--open > .panel.hc-panel { padding: 16px; }
+}
 /* products page: Heritage.Clo's logo is a wide wordmark with a tagline, so it sits a little taller */
 .p-logo__img--heritage { height: 44px; }
 .split-col .p-logo__img--heritage { height: 40px; }
