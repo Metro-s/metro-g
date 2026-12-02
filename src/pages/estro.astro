@@ -1,5 +1,5 @@
 ---
-// Estro's own page. Estro is not open yet, so the page says what it will do (src/content/estro.ts).
+// Estro's own page: the live vinyl record shop (src/content/estro.ts).
 import Base from "../layouts/Base.astro";
 import { page, hero, regions, features } from "../content/estro";
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
@@ -13,7 +13,7 @@ const rows = [features.cards.slice(0, 2), features.cards.slice(2, 4)];
         <h1 id="hero-h">{hero.h1}</h1>
         <p class="hero__lead">{hero.lead}</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/#contact-form">{hero.primary}<Fragment set:html={arrow} /></a>
+          <a class="btn btn--primary" href={hero.url}>{hero.primary}<Fragment set:html={arrow} /></a>
           <a class="btn btn--secondary" href="/products">{hero.secondary}</a>
         </div>
       </div>

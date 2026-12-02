@@ -125,10 +125,12 @@ const closingLine = andList(closingParts) + ".";
               <p class="t-label">{nav.menuLive}</p>
               {ready.map((p) => <a href={pageOf(p)}>{p.name}<span>{p.line}</span></a>)}
             </div>
-            <div class="menu-col span-3">
-              <p class="t-label">{nav.menuNext}</p>
-              {next.map((p) => <a href={pageOf(p)}>{p.name}<span>{statusLabel[p.status]}</span></a>)}
-            </div>
+            {next.length > 0 && (
+              <div class="menu-col span-3">
+                <p class="t-label">{nav.menuNext}</p>
+                {next.map((p) => <a href={pageOf(p)}>{p.name}<span>{statusLabel[p.status]}</span></a>)}
+              </div>
+            )}
           </div>
         </div>
       </div>

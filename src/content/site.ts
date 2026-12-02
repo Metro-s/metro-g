@@ -3,6 +3,7 @@
 // that product's showcase folder instead: src/showcase/<product id>/content.ts.
 
 export const ANANA_URL = "https://anana.wedding-card-generator.workers.dev/";
+export const ESTRO_URL = "https://estro.tailbfda78.ts.net/";
 
 // Stand-in until you give us a real address: the form opens the visitor's email app with this address.
 // When you have a Formspree form, put its address in FORM_ENDPOINT (e.g. "https://formspree.io/f/abcd1234").
@@ -43,6 +44,17 @@ export const pageOf = (p: Product) => p.page ?? "/products";
 
 export const products: Product[] = [
   {
+    id: "estro",
+    name: "Estro",
+    status: "live",
+    line: "Vinyl record shop",
+    text: "An online shop for new and used vinyl records, open now, based in Malaysia and shipping across Southeast Asia.",
+    url: ESTRO_URL,
+    action: "Visit Estro",
+    link: "See Estro",
+    page: "/estro",
+  },
+  {
     id: "anana",
     name: "anana",
     status: "live",
@@ -61,15 +73,6 @@ export const products: Product[] = [
     text: "An online clothing shop with a custom shirt designer, and a private ERP where the team runs orders, stock and the website, built together with the brand.",
     link: "See what's inside",
     page: "/heritage-clo",
-  },
-  {
-    id: "estro",
-    name: "Estro",
-    status: "soon",
-    line: "Vinyl record shop",
-    text: "An online shop for new and used vinyl records, based in Malaysia and shipping across Southeast Asia.",
-    link: "See Estro",
-    page: "/estro",
   },
 ];
 
@@ -94,7 +97,7 @@ export const hero = {
   pill: "Founded in 2026",
   pillMuted: "An ICT company",
   h1: "We design, build and run apps",
-  lead: "Metro's is an ICT company founded in 2026. anana, our wedding card generator, is live. Heritage.Clo, an online clothing shop with its own ERP, is our first partner project. Estro, a vinyl record shop, is on the way.",
+  lead: "Metro's is an ICT company founded in 2026. anana, our wedding card generator, and Estro, our vinyl record shop, are live. Heritage.Clo, an online clothing shop with its own ERP, is our first partner project.",
   primary: "See our products",
   secondary: "Get in touch",
   windowLabel: "The Metro's logo, drawn by hand, on a painted green landscape",
@@ -102,9 +105,9 @@ export const hero = {
 
 export const productsSection = {
   title: "Products from Metro's: anana, Heritage.Clo and Estro",
-  description: "Every app Metro's makes: anana, a wedding card generator, live now; Heritage.Clo, a clothing shop with its own ERP, built with a partner; and Estro, an online vinyl record shop, coming soon.",
+  description: "Every app Metro's makes: Estro, an online vinyl record shop, and anana, a wedding card generator, both live now; and Heritage.Clo, a clothing shop with its own ERP, built with a partner.",
   h1: "Apps from Metro's, one problem each",
-  lead: "anana, a wedding card generator, is live from RM5 for one day. Heritage.Clo, a clothing shop with its own ERP, is our first partner project. Estro, an online vinyl record shop, is on the way.",
+  lead: "Estro, an online vinyl record shop, is open now. anana, a wedding card generator, is live from RM5 for one day. Heritage.Clo, a clothing shop with its own ERP, is our first partner project.",
   heads: { anana: "anana, the wedding card generator", "heritage-clo": "Heritage.Clo, the clothing shop and ERP", estro: "Estro, the vinyl record shop" } as Record<string, string>,
   third: { label: "Metro's third app", text: "A third idea is in the works. <strong>We will name it</strong> when there is something to show." },
 };
@@ -113,9 +116,9 @@ export const about = {
   label: "About Metro's",
   // <strong> marks the words that turn to the accent colour as you scroll.
   statement:
-    "Metro's is an ICT company that started in 2026. We design, build and run apps, our own and our partners'. anana came first, Heritage.Clo was <strong>our first partner project</strong>, and Estro is next.",
+    "Metro's is an ICT company that started in 2026. We design, build and run apps, our own and our partners'. anana came first, Heritage.Clo was <strong>our first partner project</strong>, and Estro, our vinyl record shop, is open now.",
   work: [
-    { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, and Estro is next." },
+    { icon: "apps", title: "Our own apps", text: "We design and build apps of our own, one problem at a time. anana came first, and Estro, a vinyl record shop, followed." },
     { icon: "client", title: "Apps for clients", text: "We also build for clients and partners: web apps, mobile apps and digital tools. Heritage.Clo, a clothing shop with its own ERP, was our first." },
     { icon: "run", title: "Running the apps we launch", text: "We run what we launch: hosting, fixes and updates." },
   ],
